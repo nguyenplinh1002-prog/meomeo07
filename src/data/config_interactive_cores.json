@@ -1,0 +1,518 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Luyện tập",
+      "Hoạt động MVP v1.3 mục 3.2"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "cores": [
+    {
+      "id": "CORE_1A",
+      "name": "Giữ hơi",
+      "family": "TIMING",
+      "skill": "skill_vocal",
+      "durationText": "15 giây",
+      "scoringText": "Thời gian giữ trong vùng sáng ÷ 15 giây",
+      "params": {
+        "seconds": 15,
+        "zoneWidthPct": 0.28
+      },
+      "prompts": []
+    },
+    {
+      "id": "CORE_1B",
+      "name": "Nhấn trọng âm",
+      "family": "TIMING",
+      "skill": "skill_diction",
+      "durationText": "3 câu × 6 giây",
+      "scoringText": "Trung bình 9 từ: chuẩn 100, lệch nhẹ 60, trượt 0",
+      "params": {
+        "rounds": 3,
+        "secondsPerRound": 6,
+        "targetsPerRound": 3,
+        "scores": {
+          "perfect": 100,
+          "near": 60,
+          "miss": 0
+        }
+      },
+      "prompts": [
+        {
+          "line": "Ánh đèn sân khấu không dành cho kẻ chần chừ.",
+          "targets": [
+            "Ánh đèn",
+            "không",
+            "chần chừ"
+          ]
+        },
+        {
+          "line": "Nếu sự thật bị che giấu, tôi sẽ tự tay kéo màn lên.",
+          "targets": [
+            "sự thật",
+            "tự tay",
+            "kéo màn"
+          ]
+        },
+        {
+          "line": "Dưới ánh đèn này, một hơi thở sai nhịp cũng đủ lộ sơ hở.",
+          "targets": [
+            "ánh đèn",
+            "sai nhịp",
+            "sơ hở"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE_2A",
+      "name": "Chuỗi thẻ vũ đạo",
+      "family": "SEQUENCE",
+      "skill": "skill_dance",
+      "durationText": "3 hiệp × 5 giây",
+      "scoringText": "Số bước đúng ÷ 12",
+      "params": {
+        "rounds": 3,
+        "secondsPerRound": 5,
+        "cardsPerRound": 4,
+        "moves": [
+          "Trái",
+          "Phải",
+          "Xoay",
+          "Nhảy"
+        ]
+      },
+      "prompts": []
+    },
+    {
+      "id": "CORE_2B",
+      "name": "Lưới Spotlight",
+      "family": "SEQUENCE",
+      "skill": "skill_stage",
+      "durationText": "18 giây",
+      "scoringText": "Điểm đạt ÷ điểm tối đa; ô tốt +10, ô sự cố −10",
+      "params": {
+        "seconds": 18,
+        "cols": 2,
+        "rows": 3,
+        "spawnEverySeconds": 1.2,
+        "litSeconds": 1.5,
+        "litCells": [
+          1,
+          2
+        ],
+        "good": [
+          "Camera Chính (Đèn Đỏ)",
+          "Khán Giả Trái",
+          "Khán Giả Phải",
+          "Ánh Đèn Spotlight"
+        ],
+        "bad": [
+          "Đèn Pha Chói Mắt",
+          "Dây Micro Vướng",
+          "Góc Khuất Sân Khấu"
+        ],
+        "goodScore": 10,
+        "badScore": -10
+      },
+      "prompts": []
+    },
+    {
+      "id": "CORE_3A",
+      "name": "Đọc vị cảm xúc",
+      "family": "MATCHER",
+      "skill": "skill_acting",
+      "durationText": "2 tình huống × 10 giây",
+      "scoringText": "Số thành phần đúng ÷ 4",
+      "params": {
+        "rounds": 2,
+        "secondsPerRound": 10,
+        "parts": 4
+      },
+      "prompts": [
+        {
+          "situation": "Bạn vừa nhận tin trượt vai diễn mơ ước ngay trước cửa tiệc mừng của bạn thân.",
+          "emotion": {
+            "options": [
+              "Cười gượng",
+              "Giận dữ",
+              "Bật khóc"
+            ],
+            "answer": "Cười gượng"
+          },
+          "intensity": {
+            "options": [
+              "Kìm nén",
+              "Bùng nổ"
+            ],
+            "answer": "Kìm nén"
+          }
+        },
+        {
+          "situation": "Nhân vật phát hiện bức thư phản bội từ người thầy mình kính trọng nhất ngay trước giờ mở màn.",
+          "emotion": {
+            "options": [
+              "Bàng hoàng lạnh lùng",
+              "Vui mừng",
+              "Ngại ngùng"
+            ],
+            "answer": "Bàng hoàng lạnh lùng"
+          },
+          "intensity": {
+            "options": [
+              "Kìm nén sâu",
+              "Gào thét"
+            ],
+            "answer": "Kìm nén sâu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CORE_3B",
+      "name": "Tạo dáng",
+      "family": "MATCHER",
+      "skill": "skill_expr",
+      "durationText": "2 đề × 10 giây",
+      "scoringText": "Số thành phần đúng ÷ 6",
+      "params": {
+        "rounds": 2,
+        "secondsPerRound": 10,
+        "parts": 6
+      },
+      "prompts": [
+        {
+          "brief": "Khí chất lạnh lùng lên bìa tạp chí thời trang.",
+          "answer": {
+            "eyes": "Nhìn thẳng sắc lạnh",
+            "mouth": "Khép hờ không cười",
+            "pose": "Nghiêng vai 45 độ"
+          }
+        },
+        {
+          "brief": "Chân dung tân binh thân thiện cho poster phim thanh xuân phố cảng.",
+          "answer": {
+            "eyes": "Ánh nhìn ấm áp mở rộng",
+            "mouth": "Mỉm cười nhẹ tự nhiên",
+            "pose": "Thả lỏng vai, nghiêng đầu nhẹ"
+          }
+        }
+      ],
+      "optionsMissing": "Tài liệu mới có đáp án chuẩn, chưa có lựa chọn sai."
+    },
+    {
+      "id": "CORE_4A",
+      "name": "Ứng biến",
+      "family": "CRISIS",
+      "skill": "skill_improv",
+      "durationText": "3 câu × 6 giây",
+      "scoringText": "Trung bình 3 câu: A 100, B 60, C 20",
+      "params": {
+        "rounds": 3,
+        "secondsPerRound": 6,
+        "scores": {
+          "A": 100,
+          "B": 60,
+          "C": 20
+        }
+      },
+      "prompts": [
+        {
+          "situation": "Đang quay cảnh đối thoại cao trào, bạn diễn bất ngờ quên thoại và đứng khựng lại.",
+          "options": {
+            "A": "Giữ nguyên ánh mắt nhân vật, đặt thêm một câu hỏi mồi để nhắc thoại tự nhiên.",
+            "B": "Tự động đọc tiếp phần thoại của mình để lướt qua nhanh.",
+            "C": "Quay sang nhìn đạo diễn ra hiệu xin cắt cảnh."
+          }
+        },
+        {
+          "situation": "Micro của bạn tắt tiếng ngay giữa câu thoại quan trọng nhất.",
+          "options": {
+            "A": "Bước lên gần khán giả, nói vang và chậm hơn mà không thoát vai.",
+            "B": "Đọc tiếp bình thường, chờ kỹ thuật bật lại.",
+            "C": "Gõ tay vào micro và hỏi ê-kíp có nghe không."
+          }
+        },
+        {
+          "situation": "Đạo cụ là lá thư bị quên trong cánh gà, đúng cảnh nhân vật phải đọc thư.",
+          "options": {
+            "A": "Đưa tay lên ngực áo như đã thuộc lòng lá thư và đọc bằng trí nhớ.",
+            "B": "Bỏ qua cảnh đọc thư, chuyển sang câu thoại sau.",
+            "C": "Chạy vào cánh gà lấy thư."
+          }
+        },
+        {
+          "situation": "Đạo diễn yêu cầu diễn lại cảnh chia tay nhưng cấm dùng lời thoại.",
+          "options": {
+            "A": "Dồn cảm xúc vào hơi thở, ánh mắt và một động tác buông tay.",
+            "B": "Làm động tác lớn để người xem hiểu.",
+            "C": "Xin giữ lại một câu thoại chính."
+          }
+        },
+        {
+          "situation": "Trời đổ mưa thật khi đang quay cảnh nắng, máy vẫn chạy.",
+          "options": {
+            "A": "Cho nhân vật ngửa mặt đón mưa và biến nó thành cảm xúc của cảnh.",
+            "B": "Diễn nhanh hơn để kịp hết cảnh.",
+            "C": "Che đầu chạy vào hiên."
+          }
+        },
+        {
+          "situation": "Bạn diễn nhí sợ quá òa khóc ngoài kịch bản.",
+          "options": {
+            "A": "Ngồi xuống ngang tầm mắt, dỗ dành bằng giọng của nhân vật.",
+            "B": "Đứng chờ bé nín rồi diễn tiếp.",
+            "C": "Gọi người nhà bé vào."
+          }
+        },
+        {
+          "situation": "Bạn vấp chân ngã khi bước ra ở cảnh nhân vật kiêu hãnh.",
+          "options": {
+            "A": "Đứng dậy chậm rãi, phủi áo và nhìn thẳng như chưa có gì xảy ra.",
+            "B": "Đứng dậy thật nhanh rồi nói thoại.",
+            "C": "Bật cười xin lỗi khán giả."
+          }
+        },
+        {
+          "situation": "Giám khảo đổi đề: diễn lại vai phản diện nhưng khiến người xem thương.",
+          "options": {
+            "A": "Giữ lời thoại lạnh, để lộ một khoảnh khắc do dự.",
+            "B": "Đổi giọng nhẹ nhàng cho cả đoạn.",
+            "C": "Khóc từ đầu đến cuối."
+          }
+        },
+        {
+          "situation": "Đèn sân khấu bật muộn, bạn đứng trong bóng tối vài giây.",
+          "options": {
+            "A": "Dùng giọng nói dẫn cảnh trước khi đèn lên.",
+            "B": "Đứng yên chờ đèn.",
+            "C": "Quay vào hỏi ban ánh sáng."
+          }
+        }
+      ],
+      "promptsPerSession": 3,
+      "noRepeatFromPreviousSession": true
+    },
+    {
+      "id": "CORE_4B",
+      "name": "Phỏng vấn",
+      "family": "CRISIS",
+      "skill": "skill_charisma",
+      "durationText": "3 câu × 7 giây",
+      "scoringText": "Trung bình 3 câu: A 100, B 60, C 20",
+      "params": {
+        "rounds": 3,
+        "secondsPerRound": 7,
+        "scores": {
+          "A": 100,
+          "B": 60,
+          "C": 20
+        }
+      },
+      "prompts": [
+        {
+          "audienceTaste": "Thích sự chân thành, mộc mạc",
+          "question": "Câu hỏi MC: \"Nhiều người nói bạn chỉ gặp may khi được chú ý gần đây, bạn nghĩ sao?\"",
+          "options": {
+            "A": "Tôi biết mình còn nhiều thiếu sót, nên mỗi ngày tôi đều cố gắng để xứng đáng với may mắn đó.",
+            "B": "May mắn cũng là một loại thực lực mà, đúng không ạ?",
+            "C": "Ai nói vậy cứ thử lên sân khấu thay tôi xem!"
+          }
+        },
+        {
+          "audienceTaste": "Thích hài hước",
+          "question": "MC hỏi: “Nghe nói bạn từng hát sai lời ngay buổi diễn đầu?”",
+          "options": {
+            "A": "Dạ, tôi gọi đó là bản phối độc quyền, chỉ hát đúng một lần duy nhất!",
+            "B": "Vâng, lúc đó tôi hơi run ạ.",
+            "C": "Ai kể chuyện đó cho chị vậy?"
+          }
+        },
+        {
+          "audienceTaste": "Thích sự khiêm tốn",
+          "question": "MC hỏi: “Bạn có nghĩ mình giỏi hơn các bạn cùng lứa?”",
+          "options": {
+            "A": "Mỗi người có một thế mạnh, tôi vẫn học được từ các bạn mỗi ngày.",
+            "B": "Tôi nghĩ mình cũng thuộc nhóm khá.",
+            "C": "Nhìn kết quả là mọi người tự biết."
+          }
+        },
+        {
+          "audienceTaste": "Thích sự thẳng thắn",
+          "question": "MC hỏi: “Bạn nghĩ gì về tin đồn bạn hay trễ giờ?”",
+          "options": {
+            "A": "Tôi từng trễ một lần và đã xin lỗi ê-kíp. Từ đó tôi luôn đến sớm 15 phút.",
+            "B": "Tin đồn thì nhiều lắm, tôi không để ý.",
+            "C": "Người tung tin đó chắc đang ghen tị."
+          }
+        },
+        {
+          "audienceTaste": "Thích sự ấm áp",
+          "question": "Fan hỏi: “Em đang ôn thi rất mệt, anh/chị nói gì với em được không?”",
+          "options": {
+            "A": "Hôm nay em đã cố hết sức rồi, nghỉ một chút rồi mình cùng cố tiếp nhé.",
+            "B": "Cố lên, ai cũng phải thi mà!",
+            "C": "Học hành thì phải tự lo thôi em."
+          }
+        },
+        {
+          "audienceTaste": "Thích sự tự tin",
+          "question": "MC hỏi: “Vì sao khán giả nên nhớ đến bạn?”",
+          "options": {
+            "A": "Vì mỗi lần lên sân khấu, tôi sẽ cho mọi người một lý do mới để nhớ.",
+            "B": "Vì tôi rất chăm chỉ.",
+            "C": "Tôi cũng không biết nữa."
+          }
+        },
+        {
+          "audienceTaste": "Thích sự tinh tế",
+          "question": "MC hỏi: “Bạn từng làm việc với một đồng nghiệp khó tính phải không?”",
+          "options": {
+            "A": "Nhờ sự kỹ tính của anh/chị ấy mà tôi học được cách chuẩn bị chu đáo hơn.",
+            "B": "Ai cũng có cách làm việc riêng thôi ạ.",
+            "C": "Đúng, tôi còn nhớ tên người đó."
+          }
+        },
+        {
+          "audienceTaste": "Thích sự chân thành, mộc mạc",
+          "question": "MC hỏi: “Tiền công đầu tiên bạn dùng làm gì?”",
+          "options": {
+            "A": "Tôi mời cả khu trọ một bữa mì, vì họ đã nghe tôi tập suốt mấy tháng.",
+            "B": "Tôi để dành ạ.",
+            "C": "Chuyện tiền bạc tôi không tiện nói."
+          }
+        },
+        {
+          "audienceTaste": "Thích hài hước",
+          "question": "MC bất ngờ yêu cầu bạn bắt chước tiếng rao phố cảng.",
+          "options": {
+            "A": "Rao luôn một câu bán mì của Chú Bảy rồi mời cả trường quay ghé ăn.",
+            "B": "Rao thử một câu nhỏ rồi cười ngại.",
+            "C": "Từ chối vì sợ mất hình tượng."
+          }
+        }
+      ],
+      "promptsPerSession": 3,
+      "noRepeatFromPreviousSession": true
+    },
+    {
+      "id": "CORE_4C",
+      "name": "Thẻ chuẩn mực",
+      "family": "CRISIS",
+      "skill": "skill_prof",
+      "durationText": "15 giây",
+      "scoringText": "Mỗi thẻ đúng +33,3; thẻ bẫy −20",
+      "params": {
+        "seconds": 15,
+        "pick": 3,
+        "cards": 6,
+        "goodScore": 33.3,
+        "badScore": -20
+      },
+      "prompts": [
+        {
+          "good": [
+            "Đọc kỹ Call-sheet trước khi đến",
+            "Có mặt sớm 15 phút kiểm tra micro",
+            "Chủ động chào hỏi ê-kíp hậu trường"
+          ],
+          "bad": [
+            "Bấm điện thoại lúc đạo diễn phổ biến",
+            "Tự ý đổi trang phục không báo stylist",
+            "Đi trễ 10 phút nhưng không báo trước"
+          ]
+        },
+        {
+          "good": [
+            "Giữ ấm giọng trước giờ thu",
+            "Mang bản lời đã ghi chú",
+            "Báo sớm khi giọng không ổn"
+          ],
+          "bad": [
+            "Ăn vặt ngay cạnh micro",
+            "Tự ý chỉnh bàn trộn âm",
+            "Bỏ về khi chưa nghe lại bản thu"
+          ]
+        },
+        {
+          "good": [
+            "Đọc trước thông cáo báo chí",
+            "Cảm ơn ê-kíp và đối tác",
+            "Trả lời đúng trọng tâm câu hỏi"
+          ],
+          "bad": [
+            "Tiết lộ nội dung chưa công bố",
+            "Ngắt lời đồng nghiệp",
+            "Livestream riêng trong lúc họp báo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE_5",
+      "name": "Phối thẻ sáng tạo",
+      "family": "DRAFTING",
+      "skill": "skill_artistry",
+      "durationText": "20 giây",
+      "scoringText": "Trung bình 3 thẻ: khớp 100, gần khớp 60, lệch 20",
+      "params": {
+        "seconds": 20,
+        "picks": 3,
+        "scores": {
+          "match": 100,
+          "near": 60,
+          "off": 20
+        }
+      },
+      "prompts": [
+        {
+          "theme": "Đêm mưa cô đơn ở thành phố biển",
+          "hiddenTags": [
+            "Trầm lắng",
+            "Mộc mạc",
+            "Chậm rãi"
+          ],
+          "melody": {
+            "match": "Ballad chậm rãi",
+            "near": "Pop nhẹ",
+            "off": "EDM sôi động"
+          },
+          "instrument": {
+            "match": "Piano mộc & Guitar thùng",
+            "near": "Synthesizer dịu",
+            "off": "Trống điện tử dồn dập"
+          },
+          "mood": {
+            "match": "Tiếng mưa rơi & sóng biển xa",
+            "near": "Đèn phố đêm mờ",
+            "off": "Tiếng hò reo sân vận động"
+          }
+        },
+        {
+          "theme": "Bình minh phá kén trên sân khấu lớn",
+          "hiddenTags": [
+            "Bứt phá",
+            "Hiện đại",
+            "Rực rỡ"
+          ],
+          "melody": {
+            "match": "Pop-Rock dâng trào",
+            "near": "Pop điện tử tươi sáng",
+            "off": "Ballad buồn chậm"
+          },
+          "instrument": {
+            "match": "Guitar điện & Dàn dây giao hưởng",
+            "near": "Synthesizer sáng tiếng",
+            "off": "Sáo trúc độc tấu"
+          },
+          "mood": {
+            "match": "Ánh sáng mặt trời rọi qua mái vòm",
+            "near": "Pháo giấy bay trên khán đài",
+            "off": "Hẻm nhỏ đêm mưa"
+          }
+        }
+      ]
+    }
+  ]
+}

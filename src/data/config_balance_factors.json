@@ -1,0 +1,412 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Core Skill",
+      "Tài nguyên"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "resources": {
+    "apInitial": 60,
+    "apMax": 180,
+    "apRegenPerRealDay": 48,
+    "apDailyQuestMax": 6,
+    "apMaxPerRealDay": 54,
+    "cashInitial": 500,
+    "stressInitial": 0,
+    "stressDailyDecay": -10,
+    "stressReductionCap": 0.3,
+    "apRegenMinutesPerPoint": 30,
+    "stressMin": 0,
+    "stressMax": 100
+  },
+  "stressLevels": [
+    {
+      "min": 0,
+      "max": 39,
+      "label": "Ổn định",
+      "C": 1,
+      "locksGroups": [],
+      "locksText": "Không khóa gì"
+    },
+    {
+      "min": 40,
+      "max": 69,
+      "label": "Căng thẳng nhẹ",
+      "C": 0.85,
+      "locksGroups": [],
+      "locksText": "Không khóa gì"
+    },
+    {
+      "min": 70,
+      "max": 79,
+      "label": "Áp lực cao",
+      "C": 0.65,
+      "locksGroups": [
+        "training_intensive"
+      ],
+      "locksText": "Học viện Thanh Lam, Mentor, Camp"
+    },
+    {
+      "min": 80,
+      "max": 89,
+      "label": "Rất căng thẳng",
+      "C": 0.65,
+      "locksGroups": [
+        "training_intensive",
+        "career"
+      ],
+      "locksText": "Thêm toàn bộ Nhóm 3: Portfolio, Casting, Callback, Show, Debut, dự án, quảng cáo, gặp Quý nhân, ký và thương lượng hợp đồng, đánh giá thực tập"
+    },
+    {
+      "min": 90,
+      "max": 100,
+      "label": "Quá tải",
+      "C": 0.4,
+      "locksGroups": [
+        "training_intensive",
+        "career",
+        "training",
+        "economy"
+      ],
+      "locksText": "Thêm luyện tập, làm thêm và gig. Chỉ còn Nhóm 4 hoặc chờ hồi. Cốt truyện chính vẫn đọc bình thường"
+    }
+  ],
+  "stressLockGroups": {
+    "training_intensive": [
+      "TRAIN_ACADEMY",
+      "TRAIN_MENTOR",
+      "TRAIN_CAMP"
+    ],
+    "training": "mọi buổi luyện tập",
+    "economy": "làm thêm và gig",
+    "career": "toàn bộ Nhóm 3"
+  },
+  "repeatFactorR": [
+    {
+      "fromSession": 1,
+      "toSession": 2,
+      "R": 1
+    },
+    {
+      "fromSession": 3,
+      "toSession": 4,
+      "R": 0.7
+    },
+    {
+      "fromSession": 5,
+      "toSession": 6,
+      "R": 0.4
+    },
+    {
+      "fromSession": 7,
+      "toSession": null,
+      "R": 0.2
+    }
+  ],
+  "executionE": [
+    {
+      "rank": "C",
+      "minP": 0,
+      "E": 0.85,
+      "stressBonus": 0,
+      "eventRate": 0.05
+    },
+    {
+      "rank": "B",
+      "minP": 50,
+      "E": 1,
+      "stressBonus": 0,
+      "eventRate": 0.05
+    },
+    {
+      "rank": "A",
+      "minP": 75,
+      "E": 1.15,
+      "stressBonus": 0,
+      "eventRate": 0.05
+    },
+    {
+      "rank": "S",
+      "minP": 90,
+      "E": 1.3,
+      "stressBonus": -2,
+      "eventRate": 0.055
+    }
+  ],
+  "quickPractice": {
+    "rank": "B",
+    "unlockAfterSRanks": 5,
+    "stressBonus": 0
+  },
+  "diminishingD": {
+    "formula": "300 / (300 + skill)",
+    "constant": 300,
+    "tests": [
+      {
+        "skill": 5,
+        "D": 0.984
+      },
+      {
+        "skill": 30,
+        "D": 0.909
+      },
+      {
+        "skill": 100,
+        "D": 0.75
+      },
+      {
+        "skill": 300,
+        "D": 0.5
+      },
+      {
+        "skill": 900,
+        "D": 0.25
+      }
+    ]
+  },
+  "skillGain": {
+    "formula": "baseGain * Q * C * D * R * E",
+    "roundTo": 0.1,
+    "test": {
+      "skill": 10,
+      "venue": "TRAIN_STUDIO",
+      "stress": 25,
+      "session": 1,
+      "rank": "S",
+      "rawGain": 4.03
+    }
+  },
+  "stressGain": {
+    "formula": "baseStress * (1 + increasePct - min(reductionPct, cap)) + stressBonus",
+    "note": "Skill Gain = Base Gain × Q × C × D × R × E. Mỗi buổi 15–30 giây. Stress nhận = Stress gốc × (1 + % tăng − % giảm), sau đó mới trừ thưởng Hạng S. % tăng chỉ có khi tính cách Disciplined từ 45 điểm (tab Quan hệ và tính cách)."
+  },
+  "dailyReset": {
+    "time": "00:00",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "dailyLimits": [
+    {
+      "id": "train_home",
+      "name": "Tự luyện tại nhà",
+      "limit": null,
+      "note": "Kiểm soát bằng AP, Stress và hệ số lặp R",
+      "period": "real_day"
+    },
+    {
+      "id": "train_studio",
+      "name": "Xưởng Sóng",
+      "limit": 3,
+      "note": "lượt",
+      "period": "real_day"
+    },
+    {
+      "id": "train_academy",
+      "name": "Học viện Thanh Lam",
+      "limit": 2,
+      "note": "lượt",
+      "period": "real_day"
+    },
+    {
+      "id": "train_mentor",
+      "name": "Mentor",
+      "limit": 1,
+      "note": "lượt",
+      "period": "real_day"
+    },
+    {
+      "id": "job_sao_mai",
+      "name": "Ca Sao Mai 24/7",
+      "limit": 3,
+      "note": "lượt, tối đa 360 Cash",
+      "cashCap": 360,
+      "period": "real_day"
+    },
+    {
+      "id": "job_noodle",
+      "name": "Phụ quán Hẻm Khói Bếp",
+      "limit": 2,
+      "note": "lượt, tối đa 320 Cash",
+      "cashCap": 320,
+      "period": "real_day"
+    },
+    {
+      "id": "gig_12ap",
+      "name": "Gig 12 AP",
+      "limit": 2,
+      "note": "lượt mỗi loại",
+      "per": "gig",
+      "period": "real_day"
+    },
+    {
+      "id": "gig_10ap",
+      "name": "Gig 10 AP",
+      "limit": 1,
+      "note": "lượt mỗi loại",
+      "per": "gig",
+      "period": "real_day"
+    },
+    {
+      "id": "pnp_repeat",
+      "name": "PNP từ việc lặp lại",
+      "limit": 25,
+      "note": "PNP",
+      "period": "real_day"
+    },
+    {
+      "id": "fish_sell",
+      "name": "Bán cá",
+      "limit": 5,
+      "note": "con, và tối đa 150 Cash; chạm mức nào trước thì dừng",
+      "cashCap": 150,
+      "period": "real_day"
+    },
+    {
+      "id": "flower_arrange",
+      "name": "Cắm hoa",
+      "limit": 2,
+      "note": "bình",
+      "period": "real_day"
+    },
+    {
+      "id": "plant_water",
+      "name": "Tưới cây ban công",
+      "limit": 1,
+      "note": "lần, −2 Stress",
+      "period": "real_day"
+    },
+    {
+      "id": "chess_win_reward",
+      "name": "Thưởng thắng cờ",
+      "limit": 1,
+      "note": "ván đầu tiên thắng trong ngày",
+      "period": "real_day"
+    },
+    {
+      "id": "food_stress",
+      "name": "Món ăn hồi Stress",
+      "limit": 2,
+      "note": "món, tính chung món tự nấu, ăn quán và món đóng hộp tặng",
+      "period": "real_day"
+    },
+    {
+      "id": "status_post_reward",
+      "name": "Bài đăng có thưởng",
+      "limit": 2,
+      "note": "bài",
+      "period": "real_day"
+    },
+    {
+      "id": "rest",
+      "name": "Nghỉ ngơi",
+      "limit": 1,
+      "note": "lần",
+      "period": "real_day"
+    },
+    {
+      "id": "gym",
+      "name": "Gym Cảng Gió",
+      "limit": 1,
+      "note": "lần",
+      "period": "real_day"
+    },
+    {
+      "id": "lighthouse",
+      "name": "Dạo Đồi Hải Đăng",
+      "limit": 1,
+      "note": "lần",
+      "period": "real_day"
+    },
+    {
+      "id": "npc_chat",
+      "name": "Trò chuyện NPC",
+      "limit": 3,
+      "note": "lượt, mỗi NPC 1 lượt",
+      "maxPerNpc": 1,
+      "period": "real_day"
+    },
+    {
+      "id": "npc_gift",
+      "name": "Quà tặng có thưởng",
+      "limit": 1,
+      "note": "món cho mỗi NPC",
+      "per": "npc",
+      "period": "real_day"
+    },
+    {
+      "id": "hidden_personality_small",
+      "name": "Tính cách ẩn từ lựa chọn mức Nhỏ",
+      "limit": 2,
+      "note": "điểm tăng và 2 điểm giảm cho mỗi tính cách, tính chung trò chuyện, làm thêm, phòng chờ Casting và Lõi 4",
+      "period": "real_day"
+    },
+    {
+      "id": "random_event",
+      "name": "Sự kiện ngẫu nhiên",
+      "limit": 2,
+      "note": "lần, tính chung mọi nguồn; không gồm chuyện thị phi",
+      "period": "real_day"
+    },
+    {
+      "id": "job_situation",
+      "name": "Tình huống trong ca làm thêm",
+      "limit": 1,
+      "note": "ca đầu tiên trong ngày, tính chung Sao Mai và Hẻm Khói Bếp",
+      "period": "real_day"
+    },
+    {
+      "id": "negative_comment",
+      "name": "Bình luận tiêu cực",
+      "limit": 1,
+      "note": "lần, từ Rank 2",
+      "period": "real_day"
+    },
+    {
+      "id": "scandal",
+      "name": "Chuyện thị phi",
+      "limit": 1,
+      "note": "lần trong 7 ngày game (3,5 ngày thực). Trần riêng, không tính vào trần 2 sự kiện mỗi ngày",
+      "period": "7_game_days"
+    },
+    {
+      "id": "fish_storage",
+      "name": "Kho cá trong tủ lạnh",
+      "limit": 20,
+      "note": "ô (sức chứa, không làm mới theo ngày)",
+      "period": null
+    }
+  ],
+  "timeUnits": [
+    {
+      "name": "1 ngày game",
+      "realDays": 0.5,
+      "rule": "24 giờ game = 12 giờ thực"
+    },
+    {
+      "name": "1 tuần game",
+      "realDays": 3.5,
+      "rule": "7 ngày game = 84 giờ thực"
+    },
+    {
+      "name": "Tuần server",
+      "realDays": 7,
+      "rule": "Thứ Hai 00:00 đến Chủ nhật 23:59 giờ Việt Nam"
+    },
+    {
+      "name": "Kỳ giải định kỳ",
+      "realDays": 30,
+      "rule": "60 ngày game; 6 kỳ mỗi năm game"
+    },
+    {
+      "name": "1 mùa thời tiết",
+      "realDays": 45,
+      "rule": "90 ngày game; xuân, hạ, thu, đông"
+    },
+    {
+      "name": "1 năm game",
+      "realDays": 180,
+      "rule": "360 ngày game"
+    }
+  ]
+}

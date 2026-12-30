@@ -1,0 +1,261 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Đời sống"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "rules": {
+    "ap": 0,
+    "location": "LOC_BO_KE",
+    "sellMaxPerDay": 5,
+    "sellCashMaxPerDay": 150,
+    "storageSlots": 20,
+    "pick": "Quay bậc hiếm theo mồi, rồi chọn đều trong các loài của bậc đó đang có mặt.",
+    "fallback": "Bậc không có loài nào trong khung giờ hiện tại thì hạ một bậc"
+  },
+  "timeSlots": [
+    {
+      "id": "early_morning",
+      "name": "Sáng sớm",
+      "gameFrom": "05:00",
+      "gameTo": "07:59",
+      "vnTimeText": "02:30 – 03:59 và 14:30 – 15:59"
+    },
+    {
+      "id": "morning",
+      "name": "Sáng",
+      "gameFrom": "08:00",
+      "gameTo": "11:59",
+      "vnTimeText": "04:00 – 05:59 và 16:00 – 17:59"
+    },
+    {
+      "id": "afternoon",
+      "name": "Chiều",
+      "gameFrom": "14:00",
+      "gameTo": "16:59",
+      "vnTimeText": "07:00 – 08:29 và 19:00 – 20:29"
+    },
+    {
+      "id": "dusk",
+      "name": "Hoàng hôn",
+      "gameFrom": "17:00",
+      "gameTo": "18:59",
+      "vnTimeText": "08:30 – 09:29 và 20:30 – 21:29"
+    },
+    {
+      "id": "night",
+      "name": "Ban đêm",
+      "gameFrom": "19:00",
+      "gameTo": "04:59",
+      "vnTimeText": "09:30 – 14:29 và 21:30 – 02:29"
+    },
+    {
+      "id": "late_night",
+      "name": "Đêm khuya",
+      "gameFrom": "23:00",
+      "gameTo": "02:59",
+      "vnTimeText": "11:30 – 13:29 và 23:30 – 01:29"
+    },
+    {
+      "id": "daytime",
+      "name": "Ban ngày",
+      "gameFrom": "05:00",
+      "gameTo": "16:59",
+      "vnTimeText": "02:30 – 08:29 và 14:30 – 20:29"
+    },
+    {
+      "id": "all_day",
+      "name": "Cả ngày",
+      "gameFrom": "00:00",
+      "gameTo": "23:59",
+      "vnTimeText": null
+    }
+  ],
+  "baits": [
+    {
+      "id": "BAIT_BASIC",
+      "name": "Mồi Bột Thường",
+      "cashCost": 5,
+      "rates": {
+        "common": 0.8,
+        "uncommon": 0.2,
+        "rare": 0.0,
+        "epic": 0.0
+      },
+      "default": false
+    },
+    {
+      "id": "BAIT_STANDARD",
+      "name": "Mồi Tép Chuẩn (mặc định)",
+      "cashCost": 10,
+      "rates": {
+        "common": 0.55,
+        "uncommon": 0.35,
+        "rare": 0.1,
+        "epic": 0.0
+      },
+      "default": true
+    },
+    {
+      "id": "BAIT_PREMIUM",
+      "name": "Mồi Mực Tươi Cao Cấp",
+      "cashCost": 15,
+      "rates": {
+        "common": 0.3,
+        "uncommon": 0.4,
+        "rare": 0.25,
+        "epic": 0.05
+      },
+      "default": false
+    }
+  ],
+  "fish": [
+    {
+      "id": "FISH_CA_MOI",
+      "name": "Cá Mòi Bạc",
+      "rarity": "common",
+      "sellCash": 15,
+      "slots": [
+        "all_day"
+      ],
+      "useText": "Nấu Cháo Cá Mòi Nóng",
+      "gift": null
+    },
+    {
+      "id": "FISH_CA_COM",
+      "name": "Cá Cơm Biển",
+      "rarity": "common",
+      "sellCash": 12,
+      "slots": [
+        "daytime"
+      ],
+      "useText": "Nấu Cơm Nắm Cá Cơm Rim",
+      "gift": null
+    },
+    {
+      "id": "FISH_CA_BONG",
+      "name": "Cá Bống Cát Thanh Lam",
+      "rarity": "common",
+      "sellCash": 16,
+      "slots": [
+        "early_morning",
+        "afternoon"
+      ],
+      "useText": "Bán lẻ / Cất tủ kho",
+      "gift": null
+    },
+    {
+      "id": "FISH_CA_NUC",
+      "name": "Cá Nục Xanh",
+      "rarity": "common",
+      "sellCash": 18,
+      "slots": [
+        "all_day"
+      ],
+      "useText": "Nấu Cá Nục Kho Tiêu",
+      "gift": null
+    },
+    {
+      "id": "FISH_CA_DOI",
+      "name": "Cá Đối Vịnh",
+      "rarity": "common",
+      "sellCash": 20,
+      "slots": [
+        "morning",
+        "afternoon"
+      ],
+      "useText": "Bán lẻ / Cất tủ kho",
+      "gift": null
+    },
+    {
+      "id": "FISH_CA_HONG",
+      "name": "Cá Hồng Vịnh Lam",
+      "rarity": "uncommon",
+      "sellCash": 28,
+      "slots": [
+        "daytime"
+      ],
+      "useText": "Nấu Súp Cá Hồng Vịnh Lam",
+      "gift": null
+    },
+    {
+      "id": "FISH_TOM_TICH",
+      "name": "Tôm Tích Bờ Kè",
+      "rarity": "uncommon",
+      "sellCash": 30,
+      "slots": [
+        "dusk",
+        "night"
+      ],
+      "useText": "Bán lẻ / Tặng A Hùng (+3 Affinity)",
+      "gift": {
+        "npc": "A Hùng",
+        "affinity": 3
+      }
+    },
+    {
+      "id": "FISH_CA_CHIM",
+      "name": "Cá Chim Trắng",
+      "rarity": "uncommon",
+      "sellCash": 32,
+      "slots": [
+        "afternoon",
+        "dusk"
+      ],
+      "useText": "Nấu Cá Chim Nướng Muối Ớt",
+      "gift": null
+    },
+    {
+      "id": "FISH_CA_THU",
+      "name": "Cá Thu Phấn",
+      "rarity": "uncommon",
+      "sellCash": 35,
+      "slots": [
+        "early_morning"
+      ],
+      "useText": "Nấu Bún Cá Thu Thanh Lam",
+      "gift": null
+    },
+    {
+      "id": "FISH_MUC_ONG",
+      "name": "Mực Ống Đêm",
+      "rarity": "rare",
+      "sellCash": 42,
+      "slots": [
+        "night"
+      ],
+      "useText": "Nấu Mực Ống Hấp Gừng / Tặng Chú Bảy (+4 Affinity)",
+      "gift": {
+        "npc": "Chú Bảy",
+        "affinity": 4
+      }
+    },
+    {
+      "id": "FISH_CA_MU",
+      "name": "Cá Mú Đá",
+      "rarity": "rare",
+      "sellCash": 50,
+      "slots": [
+        "night"
+      ],
+      "useText": "Bán giá cao / Tặng Bà Mộc Lan (+4 Affinity)",
+      "gift": {
+        "npc": "Bà Mộc Lan",
+        "affinity": 4
+      }
+    },
+    {
+      "id": "FISH_CA_CHEP_BIEN",
+      "name": "Cá Anh Vũ Sóng Bạc",
+      "rarity": "epic",
+      "sellCash": 75,
+      "slots": [
+        "late_night"
+      ],
+      "useText": "Bán giá cao / Ghi danh Sổ tay Cá / Mở chủ đề Đăng trạng thái hiếm",
+      "gift": null
+    }
+  ]
+}

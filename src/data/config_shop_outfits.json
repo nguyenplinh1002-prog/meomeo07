@@ -1,0 +1,109 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Đời sống"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "rules": {
+    "addsSkill": false,
+    "conceptFit": {
+      "match": 100,
+      "neutral": 60,
+      "mismatch": 30
+    }
+  },
+  "items": [
+    {
+      "id": "OUTFIT_CASUAL",
+      "name": "Bộ Casual",
+      "kind": "outfit",
+      "cashDelta": -80,
+      "tagOrUse": "Casual",
+      "note": null,
+      "status": "tam"
+    },
+    {
+      "id": "OUTFIT_SPORTY",
+      "name": "Bộ Sporty",
+      "kind": "outfit",
+      "cashDelta": -80,
+      "tagOrUse": "Sporty",
+      "note": null,
+      "status": "tam"
+    },
+    {
+      "id": "OUTFIT_STREET",
+      "name": "Bộ Street",
+      "kind": "outfit",
+      "cashDelta": -90,
+      "tagOrUse": "Street",
+      "note": null,
+      "status": "tam"
+    },
+    {
+      "id": "OUTFIT_VINTAGE",
+      "name": "Bộ Vintage",
+      "kind": "outfit",
+      "cashDelta": -100,
+      "tagOrUse": "Vintage",
+      "note": null,
+      "status": "tam"
+    },
+    {
+      "id": "OUTFIT_ELEGANT",
+      "name": "Bộ Elegant",
+      "kind": "outfit",
+      "cashDelta": -120,
+      "tagOrUse": "Elegant",
+      "note": null,
+      "status": "tam"
+    },
+    {
+      "id": "OUTFIT_FORMAL",
+      "name": "Bộ Formal",
+      "kind": "outfit",
+      "cashDelta": -130,
+      "tagOrUse": "Formal",
+      "note": null,
+      "status": "tam"
+    },
+    {
+      "id": "OUTFIT_STAGE",
+      "name": "Bộ Stage",
+      "kind": "outfit",
+      "cashDelta": -150,
+      "tagOrUse": "Stage",
+      "note": null,
+      "status": "tam"
+    },
+    {
+      "id": "OUTFIT_CONCEPT",
+      "name": "Bộ Concept-specific",
+      "kind": "outfit",
+      "cashDelta": -150,
+      "tagOrUse": "Concept-specific",
+      "note": "Theo từng dự án",
+      "status": "tam"
+    },
+    {
+      "id": "SERVICE_ALTER",
+      "name": "Sửa đồ, đổi màu",
+      "kind": "service",
+      "cashDelta": -40,
+      "tagOrUse": "Tiệm Vải Nắng Chiều",
+      "note": "Có lượt của Chị Hạ Vy thì lần sửa đó còn 20 Cash (tab Quan hệ và tính cách)",
+      "status": "tam"
+    },
+    {
+      "id": "GIFT_WOOD_SOUVENIR",
+      "name": "Quà lưu niệm Góc Gỗ Mộc",
+      "kind": "gift",
+      "cashDelta": -40,
+      "tagOrUse": "+4 Affinity với mọi NPC",
+      "note": "Tính vào hạn 1 món quà/NPC/ngày",
+      "affinity": 4
+    }
+  ]
+}

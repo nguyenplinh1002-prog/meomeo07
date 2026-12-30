@@ -1,0 +1,120 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Việc làm"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "rules": {
+    "perDay": 4,
+    "maxApPerDay": 6,
+    "dailySet": {
+      "always": [
+        "DQ_ECON_1",
+        "DQ_LEISURE_1",
+        "DQ_SOCIAL_1"
+      ],
+      "oneOf": [
+        "DQ_TRAIN_2",
+        "DQ_RANK_A"
+      ]
+    },
+    "status": "tam"
+  },
+  "quests": [
+    {
+      "id": "DQ_TRAIN_2",
+      "name": "Luyện tập 2 buổi",
+      "goal": {
+        "type": "training_done",
+        "count": 2
+      },
+      "goalText": "Xong 2 buổi luyện tập bất kỳ",
+      "apReward": 2,
+      "cashReward": 40,
+      "pnp": 0,
+      "stress": 0,
+      "appears": "Hằng ngày, trừ ngày có Hạng A",
+      "status": "tam"
+    },
+    {
+      "id": "DQ_ECON_1",
+      "name": "Làm việc 1 ca",
+      "goal": {
+        "type": "job_or_gig_done",
+        "count": 1
+      },
+      "goalText": "Xong 1 ca làm thêm hoặc gig",
+      "apReward": 2,
+      "cashReward": 30,
+      "pnp": 2,
+      "stress": 0,
+      "appears": "Hằng ngày",
+      "status": "tam"
+    },
+    {
+      "id": "DQ_LEISURE_1",
+      "name": "Đời sống 1 lần",
+      "goal": {
+        "type": "leisure_done",
+        "count": 1,
+        "activities": [
+          "cooking",
+          "fishing",
+          "flower",
+          "chess",
+          "gym",
+          "lighthouse"
+        ]
+      },
+      "goalText": "Nấu ăn, câu cá, cắm hoa, cờ, Gym hoặc Đồi Hải Đăng",
+      "apReward": 1,
+      "cashReward": 20,
+      "pnp": 0,
+      "stress": -3,
+      "appears": "Hằng ngày",
+      "status": "tam"
+    },
+    {
+      "id": "DQ_SOCIAL_1",
+      "name": "Giao lưu 1 lần",
+      "goal": {
+        "type": "social_done",
+        "count": 1,
+        "activities": [
+          "status_post",
+          "npc_gift",
+          "npc_chat"
+        ]
+      },
+      "goalText": "Đăng 1 bài, hoặc tặng quà / trò chuyện 1 NPC",
+      "apReward": 1,
+      "cashReward": 0,
+      "pnp": 0,
+      "stress": 0,
+      "appears": "Hằng ngày",
+      "affinity": {
+        "value": 2,
+        "text": "+2 Affinity (NPC đó; chỉ đăng bài thì cộng cho quản lý)"
+      },
+      "status": "tam"
+    },
+    {
+      "id": "DQ_RANK_A",
+      "name": "Hạng A",
+      "goal": {
+        "type": "training_rank_at_least",
+        "rank": "A",
+        "count": 1
+      },
+      "goalText": "Đạt từ Hạng A trong 1 buổi 5 Lõi",
+      "apReward": 2,
+      "cashReward": 50,
+      "pnp": 0,
+      "stress": 0,
+      "appears": "Thay cho \"Luyện tập 2 buổi\" tùy ngày",
+      "status": "tam"
+    }
+  ]
+}

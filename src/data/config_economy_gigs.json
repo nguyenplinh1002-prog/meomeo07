@@ -1,0 +1,180 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Việc làm"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "rules": {
+    "text": "Nguồn: Hoạt động 4.2. Mọi việc khóa khi Stress ≥ 90. PNP từ việc lặp tối đa 25/ngày. Rank không làm đổi Cash.",
+    "repeatPnpPerDay": 25,
+    "rankAffectsCash": false
+  },
+  "jobs": [
+    {
+      "id": "JOB_SAO_MAI",
+      "name": "Làm thêm ca tối Sao Mai 24/7",
+      "kind": "job",
+      "branch": "both",
+      "ap": 8,
+      "cashReward": 120,
+      "cashSkillBonus": null,
+      "stress": 8,
+      "pnp": 0,
+      "skillGains": {},
+      "dailyLimit": 3,
+      "lockStressAtLeast": 90,
+      "unlock": {
+        "chapterDone": 1,
+        "text": "Xong Chương 1"
+      }
+    },
+    {
+      "id": "JOB_NOODLE",
+      "name": "Phụ quán Hẻm Khói Bếp",
+      "kind": "job",
+      "branch": "both",
+      "ap": 10,
+      "cashReward": 160,
+      "cashSkillBonus": null,
+      "stress": 10,
+      "pnp": 0,
+      "skillGains": {},
+      "dailyLimit": 2,
+      "lockStressAtLeast": 90,
+      "unlock": {
+        "chapterDone": 1,
+        "text": "Xong Chương 1"
+      },
+      "affinity": [
+        {
+          "npc": "Chú Bảy",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "GIG_LOUNGE",
+      "name": "Hát lót Phòng trà Mộc Thanh",
+      "kind": "gig",
+      "branch": "solo",
+      "ap": 12,
+      "cashReward": 220,
+      "cashSkillBonus": {
+        "skill": "skill_vocal",
+        "multiplier": 1.5,
+        "cap": 150,
+        "rounding": "floor"
+      },
+      "stress": 10,
+      "pnp": 5,
+      "skillGains": {
+        "skill_vocal": 0.6,
+        "skill_stage": 0.6
+      },
+      "dailyLimit": 2,
+      "lockStressAtLeast": 90,
+      "unlock": {
+        "careerRank": 2,
+        "skills": {
+          "skill_vocal": 15
+        },
+        "text": "Rank 2, Vocal ≥ 15"
+      }
+    },
+    {
+      "id": "GIG_EXTRA",
+      "name": "Diễn quần chúng / TVC ngắn",
+      "kind": "gig",
+      "branch": "actor",
+      "ap": 12,
+      "cashReward": 220,
+      "cashSkillBonus": {
+        "skill": "skill_acting",
+        "multiplier": 1.5,
+        "cap": 150,
+        "rounding": "floor"
+      },
+      "stress": 10,
+      "pnp": 5,
+      "skillGains": {
+        "skill_acting": 0.6,
+        "skill_expr": 0.6
+      },
+      "dailyLimit": 2,
+      "lockStressAtLeast": 90,
+      "unlock": {
+        "careerRank": 2,
+        "skills": {
+          "skill_acting": 15
+        },
+        "text": "Rank 2, Acting ≥ 15"
+      }
+    },
+    {
+      "id": "GIG_INDIE_COVER",
+      "name": "Biểu diễn phố cảng / Quay Cover độc lập",
+      "kind": "gig",
+      "branch": "solo",
+      "ap": 10,
+      "cashReward": 150,
+      "cashSkillBonus": {
+        "skill": "skill_stage",
+        "multiplier": 1.2,
+        "cap": 100,
+        "rounding": "floor"
+      },
+      "stress": 9,
+      "pnp": 6,
+      "skillGains": {
+        "skill_stage": 0.4
+      },
+      "dailyLimit": 1,
+      "lockStressAtLeast": 90,
+      "unlock": {
+        "careerRank": 2,
+        "skills": {
+          "skill_stage": 12
+        },
+        "text": "Rank 2, Stage Presence ≥ 12"
+      },
+      "followers": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    {
+      "id": "GIG_VOICE_SHORT",
+      "name": "Đọc thoại / Lồng tiếng phim sinh viên",
+      "kind": "gig",
+      "branch": "actor",
+      "ap": 10,
+      "cashReward": 150,
+      "cashSkillBonus": {
+        "skill": "skill_diction",
+        "multiplier": 1.2,
+        "cap": 100,
+        "rounding": "floor"
+      },
+      "stress": 9,
+      "pnp": 6,
+      "skillGains": {
+        "skill_diction": 0.4
+      },
+      "dailyLimit": 1,
+      "lockStressAtLeast": 90,
+      "unlock": {
+        "careerRank": 2,
+        "skills": {
+          "skill_diction": 12
+        },
+        "text": "Rank 2, Diction ≥ 12"
+      },
+      "followers": {
+        "min": 4,
+        "max": 8
+      }
+    }
+  ]
+}

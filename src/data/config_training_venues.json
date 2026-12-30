@@ -1,0 +1,115 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Luyện tập"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "venues": [
+    {
+      "id": "TRAIN_HOME_402",
+      "name": "Tự luyện tại Căn gác mái 402",
+      "ap": 6,
+      "cashCost": 0,
+      "baseGain": 2,
+      "Q": 0.85,
+      "baseStress": 6,
+      "dailyLimit": null,
+      "lockStressAtLeast": 90,
+      "unlock": {
+        "prologueDone": true,
+        "text": "Mở sẵn từ Prologue"
+      }
+    },
+    {
+      "id": "TRAIN_HOME_SILVER",
+      "name": "Tự luyện tại Chung cư Sóng Bạc",
+      "ap": 6,
+      "cashCost": 0,
+      "baseGain": 2.2,
+      "Q": 0.95,
+      "baseStress": 5,
+      "dailyLimit": null,
+      "lockStressAtLeast": 90,
+      "unlock": {
+        "careerRank": 5,
+        "text": "Rank 5, đã chuyển nhà (3.000 Cash)",
+        "movedHome": true,
+        "moveCostCash": 3000
+      },
+      "status": "tam"
+    },
+    {
+      "id": "TRAIN_STUDIO",
+      "name": "Thuê phòng tập Xưởng Sóng",
+      "ap": 10,
+      "cashCost": 120,
+      "baseGain": 3.2,
+      "Q": 1,
+      "baseStress": 10,
+      "dailyLimit": 3,
+      "lockStressAtLeast": 90,
+      "unlock": {
+        "chapterDone": 2,
+        "text": "Xong Chương 2"
+      }
+    },
+    {
+      "id": "TRAIN_ACADEMY",
+      "name": "Lớp học Học viện Thanh Lam",
+      "ap": 12,
+      "cashCost": 220,
+      "baseGain": 3.8,
+      "Q": 1.15,
+      "baseStress": 12,
+      "dailyLimit": 2,
+      "lockStressAtLeast": 70,
+      "unlock": {
+        "careerRank": 2,
+        "adr": 300,
+        "text": "Rank 2 và ADR ≥ 300"
+      }
+    },
+    {
+      "id": "TRAIN_MENTOR",
+      "name": "Kèm riêng cùng Mentor",
+      "ap": 14,
+      "cashCost": 350,
+      "baseGain": 4.5,
+      "Q": 1.25,
+      "baseStress": 14,
+      "dailyLimit": 1,
+      "lockStressAtLeast": 70,
+      "unlock": {
+        "careerRank": 3,
+        "text": "Rank 3; đã gặp Quý nhân Mốc 2 (80 PNP) hoặc Professional Respect ≥ 10",
+        "anyOf": [
+          {
+            "patronMilestone": 2,
+            "pnp": 80
+          },
+          {
+            "professionalRespect": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_CAMP",
+      "name": "Trại tập Chuyên sâu (Intensive Camp)",
+      "ap": 16,
+      "cashCost": 500,
+      "baseGain": 5.2,
+      "Q": 1.35,
+      "baseStress": 18,
+      "dailyLimit": null,
+      "lockStressAtLeast": 70,
+      "unlock": {
+        "postMvp": true,
+        "text": "Sau MVP: mở thành phố Helios"
+      },
+      "dailyLimitText": "Theo đợt/tuần"
+    }
+  ]
+}

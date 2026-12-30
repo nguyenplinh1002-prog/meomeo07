@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Đời sống"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "rules": {
+    "ap": 0,
+    "shop": "LOC_CHO_THANH_LAM",
+    "maxVasesPerDay": 2,
+    "displayRealDays": 3,
+    "stackable": false,
+    "restExtraStress": -3,
+    "giftAffinityLiked": 6,
+    "giftAffinityOther": 3
+  },
+  "flowers": [
+    {
+      "id": "FLW_HOA_GIAY",
+      "name": "Hoa Giấy Hồng",
+      "cashCost": 15,
+      "tag": "Warm",
+      "tagName": "Ấm áp",
+      "likedBy": [
+        "A Hùng",
+        "Chú Bảy"
+      ]
+    },
+    {
+      "id": "FLW_CUC_HOA_MI",
+      "name": "Cúc Họa Mi",
+      "cashCost": 25,
+      "tag": "Gentle",
+      "tagName": "Dịu dàng",
+      "likedBy": [
+        "Tiểu Mai",
+        "Chị Hạ Vy"
+      ]
+    },
+    {
+      "id": "FLW_HUONG_DUONG",
+      "name": "Hoa Hướng Dương",
+      "cashCost": 30,
+      "tag": "Bright",
+      "tagName": "Rực rỡ",
+      "likedBy": [
+        "Đức Anh",
+        "Lục Gia Bảo"
+      ]
+    },
+    {
+      "id": "FLW_OAI_HUONG",
+      "name": "Oải Hương Khô",
+      "cashCost": 35,
+      "tag": "Calm",
+      "tagName": "Tĩnh lặng",
+      "likedBy": [
+        "Bà Mộc Lan",
+        "Nhạc sĩ Phong"
+      ]
+    },
+    {
+      "id": "FLW_HONG_PHAN",
+      "name": "Hoa Hồng Phấn",
+      "cashCost": 40,
+      "tag": "Romantic",
+      "tagName": "Lãng mạn",
+      "likedBy": [
+        "Tô Diễm Quỳnh",
+        "Đạo diễn Gia Hân"
+      ]
+    },
+    {
+      "id": "FLW_LY_TRANG",
+      "name": "Hoa Bách Hợp Trắng",
+      "cashCost": 45,
+      "tag": "Elegant",
+      "tagName": "Thanh lịch",
+      "likedBy": [
+        "Cố Minh Triết",
+        "Tạ Thanh Lâm"
+      ]
+    }
+  ]
+}

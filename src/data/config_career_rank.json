@@ -1,0 +1,219 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Career Rank"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "rules": "Hệ thống xét tự động ngay khi đủ mọi điều kiện trong hàng. Không tốn AP hay Cash, không khóa theo ngày, không tụt hạng.",
+  "ranks": [
+    {
+      "rank": 1,
+      "name": "Aspiring Talent",
+      "skillSumMin": null,
+      "skillLowestMin": null,
+      "milestoneText": "Tạo nhân vật, xong Prologue",
+      "reputation": null,
+      "opensText": "Tự luyện; làm thêm cơ bản và địa điểm khởi đầu mở theo Chương 1–2",
+      "milestone": {
+        "prologueDone": true
+      }
+    },
+    {
+      "rank": 2,
+      "name": "Developing Talent",
+      "skillSumMin": 90,
+      "skillLowestMin": 10,
+      "milestoneText": "Cả hai:\n• Xong Portfolio đầu tay\n• Xong Route Quest mở đầu (bảng dưới)",
+      "reputation": null,
+      "opensText": "Casting, sơ tuyển Show, gig, Học viện (kèm ADR), CLB Thể hình Cảng Gió, Đồi Hải Đăng, Rạp Bóng Biển",
+      "milestone": {
+        "allOf": [
+          "portfolio_first",
+          "route_quest_opening"
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Trainee / Independent Worker",
+      "skillSumMin": 140,
+      "skillLowestMin": 15,
+      "milestoneText": "Một trong hai:\n• Ký với Agency, thực tập hoặc hợp đồng (Offer từ Casting, Callback, Show hoặc Direct Offer)\n• Xong 3 gig và đạt 30 PNP (Mốc 1)",
+      "reputation": null,
+      "opensText": "Kèm riêng Mentor (kèm điều kiện ở tab Mở khóa), dự án Debut",
+      "milestone": {
+        "anyOf": [
+          {
+            "signedAgency": true
+          },
+          {
+            "gigsDone": 3,
+            "pnp": 30
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "name": "Debut Artist / Debut Actor",
+      "skillSumMin": null,
+      "skillLowestMin": null,
+      "milestoneText": "Hoàn thành Bước 4 của dự án Debut (điều kiện bắt đầu ở bảng dưới)",
+      "reputation": null,
+      "opensText": "Dự án sau Debut (tài liệu Sự nghiệp), truyền thông rộng, Fandom cơ bản. Sau MVP: đề cử Tân Binh Xuất Sắc Nhất, quảng cáo địa phương",
+      "milestone": {
+        "debutStepDone": 4
+      }
+    },
+    {
+      "rank": 5,
+      "name": "Rising Star",
+      "skillSumMin": 350,
+      "skillLowestMin": null,
+      "milestoneText": "Bản MVP: ít nhất 1 dự án đã phát hành, tính cả Debut.\nSau MVP: ít nhất 3 dự án, tính cả Debut, không tính cỡ Nhỏ (DX56)",
+      "reputation": {
+        "need": 1,
+        "of": {
+          "Popularity": 120,
+          "Artistic Prestige": 80,
+          "Commercial Value": 40
+        }
+      },
+      "opensText": "Hợp đồng lớn, đề cử các giải định kỳ còn lại, chuyển nhà lên Chung cư Sóng Bạc. Sau MVP: TVC thương hiệu",
+      "milestone": {
+        "mvp": {
+          "releasedProjectsIncludingDebut": 1
+        },
+        "postMvp": {
+          "releasedProjectsIncludingDebut": 3,
+          "excludeSizeSmall": true
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Established Artist",
+      "skillSumMin": 900,
+      "skillLowestMin": 70,
+      "milestoneText": "≥ 4 dự án đã phát hành, trong đó ≥ 2 dự án có Project Quality ≥ 70; ≥ 1 đề cử giải định kỳ",
+      "reputation": {
+        "need": 2,
+        "of": {
+          "Popularity": 500,
+          "Artistic Prestige": 250,
+          "Commercial Value": 150
+        }
+      },
+      "opensText": "Dự án trọng điểm, giải thưởng lớn, hợp tác nghệ sĩ. Sau MVP: gương mặt thương hiệu",
+      "milestone": {
+        "releasedProjects": 4,
+        "qualityAtLeast": {
+          "min": 70,
+          "count": 2
+        },
+        "periodicAwardNominations": 1
+      }
+    },
+    {
+      "rank": 7,
+      "name": "Top / Veteran Artist",
+      "skillSumMin": 1400,
+      "skillLowestMin": 120,
+      "milestoneText": "≥ 8 dự án, trong đó ≥ 4 dự án có Project Quality ≥ 80; ≥ 2 giải thưởng; Reputation ≥ 75",
+      "reputation": {
+        "need": 2,
+        "of": {
+          "Popularity": 1200,
+          "Artistic Prestige": 500,
+          "Commercial Value": 400
+        }
+      },
+      "opensText": "Sự kiện danh giá, dự án cấp cao. Sau MVP: đại sứ thương hiệu",
+      "milestone": {
+        "releasedProjects": 8,
+        "qualityAtLeast": {
+          "min": 80,
+          "count": 4
+        },
+        "awards": 2,
+        "reputation": 75
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Legend",
+      "skillSumMin": 2500,
+      "skillLowestMin": 220,
+      "milestoneText": "≥ 15 dự án, trong đó ≥ 6 dự án có Project Quality ≥ 85; ≥ 5 giải thưởng, có ≥ 1 giải Annual Grand Awards; Reputation ≥ 85",
+      "reputation": {
+        "need": 3,
+        "of": {
+          "Popularity": 2500,
+          "Artistic Prestige": 1000,
+          "Commercial Value": 800
+        }
+      },
+      "opensText": "Danh hiệu huyền thoại, nội dung sưu tầm cuối game",
+      "milestone": {
+        "releasedProjects": 15,
+        "qualityAtLeast": {
+          "min": 85,
+          "count": 6
+        },
+        "awards": 5,
+        "annualGrandAwards": 1,
+        "reputation": 85
+      }
+    }
+  ],
+  "openingRouteQuest": [
+    {
+      "id": "RQ_TRAIN_10",
+      "name": "Buổi luyện tập chuyên môn",
+      "count": 10,
+      "note": "Bất kỳ kỹ năng nào",
+      "counts": [
+        "TRAIN_*"
+      ]
+    },
+    {
+      "id": "RQ_JOB_3",
+      "name": "Ca làm thêm",
+      "count": 3,
+      "note": "Sao Mai 24/7 hoặc Hẻm Khói Bếp",
+      "counts": [
+        "JOB_SAO_MAI",
+        "JOB_NOODLE"
+      ]
+    },
+    {
+      "id": "RQ_POST_3",
+      "name": "Bài đăng \"Vừa tập khuya / Hậu trường\"",
+      "count": 3,
+      "note": "Chính là clip được nhắc ở cảnh thăng hạng 2",
+      "counts": [
+        "POST_PRACTICE"
+      ]
+    }
+  ],
+  "debutRequirement": {
+    "careerRank": 3,
+    "portfolioRequired": true,
+    "mainSkillMin": {
+      "solo": 40,
+      "actor": 40
+    },
+    "otherBranchSkillsMin": {
+      "solo": 18,
+      "actor": 18
+    },
+    "profAndCharismaMin": {
+      "solo": 18,
+      "actor": 18
+    },
+    "stressBelowEachStep": 80,
+    "timesPerCharacter": 1
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Core Skill"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "skills": [
+    {
+      "id": "skill_prof",
+      "name": "Professionalism",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0.1,
+        "actor": 0.1
+      },
+      "mainFor": null,
+      "core": "4C"
+    },
+    {
+      "id": "skill_charisma",
+      "name": "Charisma",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0.1,
+        "actor": 0.1
+      },
+      "mainFor": null,
+      "core": "4B"
+    },
+    {
+      "id": "skill_vocal",
+      "name": "Vocal",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0.25,
+        "actor": 0
+      },
+      "mainFor": "solo",
+      "core": "1A"
+    },
+    {
+      "id": "skill_dance",
+      "name": "Dance",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0.2,
+        "actor": 0
+      },
+      "mainFor": null,
+      "core": "2A"
+    },
+    {
+      "id": "skill_stage",
+      "name": "Stage Presence",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0.2,
+        "actor": 0
+      },
+      "mainFor": null,
+      "core": "2B"
+    },
+    {
+      "id": "skill_artistry",
+      "name": "Artistry",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0.15,
+        "actor": 0
+      },
+      "mainFor": null,
+      "core": "5"
+    },
+    {
+      "id": "skill_acting",
+      "name": "Acting",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0,
+        "actor": 0.25
+      },
+      "mainFor": "actor",
+      "core": "3A"
+    },
+    {
+      "id": "skill_expr",
+      "name": "Expression & Body",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0,
+        "actor": 0.2
+      },
+      "mainFor": null,
+      "core": "3B"
+    },
+    {
+      "id": "skill_diction",
+      "name": "Diction",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0,
+        "actor": 0.2
+      },
+      "mainFor": null,
+      "core": "1B"
+    },
+    {
+      "id": "skill_improv",
+      "name": "Improvisation",
+      "initial": 5,
+      "adrWeight": {
+        "solo": 0,
+        "actor": 0.15
+      },
+      "mainFor": null,
+      "core": "4A"
+    }
+  ],
+  "adr": {
+    "formula": "sum(weight * 100 * ln(1 + skill))",
+    "multiplier": 100,
+    "roundTo": 0.1
+  },
+  "prologueTalentBonus": 2,
+  "tests": [
+    {
+      "case": "6 kỹ năng 5,0",
+      "adr": 179.2
+    },
+    {
+      "case": "kỹ năng chính 7,0",
+      "adr": 186.4
+    },
+    {
+      "case": "kỹ năng chính 12,0",
+      "adr": 198.5
+    }
+  ]
+}

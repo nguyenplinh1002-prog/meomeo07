@@ -1,0 +1,511 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Level"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "adr": 180,
+      "unlocks": "Khởi đầu (ADR 179,2–186,4)"
+    },
+    {
+      "level": 2,
+      "adr": 195,
+      "unlocks": null
+    },
+    {
+      "level": 3,
+      "adr": 210,
+      "unlocks": null
+    },
+    {
+      "level": 4,
+      "adr": 225,
+      "unlocks": null
+    },
+    {
+      "level": 5,
+      "adr": 240,
+      "unlocks": null
+    },
+    {
+      "level": 6,
+      "adr": 255,
+      "unlocks": null
+    },
+    {
+      "level": 7,
+      "adr": 270,
+      "unlocks": null
+    },
+    {
+      "level": 8,
+      "adr": 285,
+      "unlocks": null
+    },
+    {
+      "level": 9,
+      "adr": 300,
+      "unlocks": "Đủ ADR để học Học viện Thanh Lam (cần thêm Rank 2)"
+    },
+    {
+      "level": 10,
+      "adr": 315,
+      "unlocks": null
+    },
+    {
+      "level": 11,
+      "adr": 325,
+      "unlocks": null
+    },
+    {
+      "level": 12,
+      "adr": 335,
+      "unlocks": null
+    },
+    {
+      "level": 13,
+      "adr": 345,
+      "unlocks": null
+    },
+    {
+      "level": 14,
+      "adr": 355,
+      "unlocks": null
+    },
+    {
+      "level": 15,
+      "adr": 365,
+      "unlocks": null
+    },
+    {
+      "level": 16,
+      "adr": 375,
+      "unlocks": null
+    },
+    {
+      "level": 17,
+      "adr": 385,
+      "unlocks": null
+    },
+    {
+      "level": 18,
+      "adr": 395,
+      "unlocks": null
+    },
+    {
+      "level": 19,
+      "adr": 405,
+      "unlocks": null
+    },
+    {
+      "level": 20,
+      "adr": 415,
+      "unlocks": null
+    },
+    {
+      "level": 21,
+      "adr": 420,
+      "unlocks": null
+    },
+    {
+      "level": 22,
+      "adr": 425,
+      "unlocks": null
+    },
+    {
+      "level": 23,
+      "adr": 430,
+      "unlocks": null
+    },
+    {
+      "level": 24,
+      "adr": 435,
+      "unlocks": null
+    },
+    {
+      "level": 25,
+      "adr": 440,
+      "unlocks": null
+    },
+    {
+      "level": 26,
+      "adr": 445,
+      "unlocks": null
+    },
+    {
+      "level": 27,
+      "adr": 450,
+      "unlocks": null
+    },
+    {
+      "level": 28,
+      "adr": 455,
+      "unlocks": null
+    },
+    {
+      "level": 29,
+      "adr": 460,
+      "unlocks": null
+    },
+    {
+      "level": 30,
+      "adr": 465,
+      "unlocks": null
+    },
+    {
+      "level": 31,
+      "adr": 470,
+      "unlocks": null
+    },
+    {
+      "level": 32,
+      "adr": 475,
+      "unlocks": null
+    },
+    {
+      "level": 33,
+      "adr": 480,
+      "unlocks": null
+    },
+    {
+      "level": 34,
+      "adr": 485,
+      "unlocks": null
+    },
+    {
+      "level": 35,
+      "adr": 490,
+      "unlocks": null
+    },
+    {
+      "level": 36,
+      "adr": 495,
+      "unlocks": null
+    },
+    {
+      "level": 37,
+      "adr": 500,
+      "unlocks": null
+    },
+    {
+      "level": 38,
+      "adr": 505,
+      "unlocks": null
+    },
+    {
+      "level": 39,
+      "adr": 510,
+      "unlocks": null
+    },
+    {
+      "level": 40,
+      "adr": 515,
+      "unlocks": null
+    },
+    {
+      "level": 41,
+      "adr": 519,
+      "unlocks": null
+    },
+    {
+      "level": 42,
+      "adr": 523,
+      "unlocks": null
+    },
+    {
+      "level": 43,
+      "adr": 527,
+      "unlocks": null
+    },
+    {
+      "level": 44,
+      "adr": 531,
+      "unlocks": null
+    },
+    {
+      "level": 45,
+      "adr": 535,
+      "unlocks": null
+    },
+    {
+      "level": 46,
+      "adr": 539,
+      "unlocks": null
+    },
+    {
+      "level": 47,
+      "adr": 543,
+      "unlocks": null
+    },
+    {
+      "level": 48,
+      "adr": 547,
+      "unlocks": null
+    },
+    {
+      "level": 49,
+      "adr": 551,
+      "unlocks": null
+    },
+    {
+      "level": 50,
+      "adr": 555,
+      "unlocks": null
+    },
+    {
+      "level": 51,
+      "adr": 559,
+      "unlocks": null
+    },
+    {
+      "level": 52,
+      "adr": 563,
+      "unlocks": null
+    },
+    {
+      "level": 53,
+      "adr": 567,
+      "unlocks": null
+    },
+    {
+      "level": 54,
+      "adr": 571,
+      "unlocks": null
+    },
+    {
+      "level": 55,
+      "adr": 575,
+      "unlocks": null
+    },
+    {
+      "level": 56,
+      "adr": 579,
+      "unlocks": null
+    },
+    {
+      "level": 57,
+      "adr": 583,
+      "unlocks": null
+    },
+    {
+      "level": 58,
+      "adr": 587,
+      "unlocks": null
+    },
+    {
+      "level": 59,
+      "adr": 591,
+      "unlocks": null
+    },
+    {
+      "level": 60,
+      "adr": 595,
+      "unlocks": null
+    },
+    {
+      "level": 61,
+      "adr": 598,
+      "unlocks": null
+    },
+    {
+      "level": 62,
+      "adr": 601,
+      "unlocks": null
+    },
+    {
+      "level": 63,
+      "adr": 604,
+      "unlocks": null
+    },
+    {
+      "level": 64,
+      "adr": 607,
+      "unlocks": null
+    },
+    {
+      "level": 65,
+      "adr": 610,
+      "unlocks": null
+    },
+    {
+      "level": 66,
+      "adr": 613,
+      "unlocks": null
+    },
+    {
+      "level": 67,
+      "adr": 616,
+      "unlocks": null
+    },
+    {
+      "level": 68,
+      "adr": 619,
+      "unlocks": null
+    },
+    {
+      "level": 69,
+      "adr": 622,
+      "unlocks": null
+    },
+    {
+      "level": 70,
+      "adr": 625,
+      "unlocks": null
+    },
+    {
+      "level": 71,
+      "adr": 628,
+      "unlocks": null
+    },
+    {
+      "level": 72,
+      "adr": 631,
+      "unlocks": null
+    },
+    {
+      "level": 73,
+      "adr": 634,
+      "unlocks": null
+    },
+    {
+      "level": 74,
+      "adr": 637,
+      "unlocks": null
+    },
+    {
+      "level": 75,
+      "adr": 640,
+      "unlocks": null
+    },
+    {
+      "level": 76,
+      "adr": 643,
+      "unlocks": null
+    },
+    {
+      "level": 77,
+      "adr": 646,
+      "unlocks": null
+    },
+    {
+      "level": 78,
+      "adr": 649,
+      "unlocks": null
+    },
+    {
+      "level": 79,
+      "adr": 652,
+      "unlocks": null
+    },
+    {
+      "level": 80,
+      "adr": 655,
+      "unlocks": null
+    },
+    {
+      "level": 81,
+      "adr": 658,
+      "unlocks": null
+    },
+    {
+      "level": 82,
+      "adr": 661,
+      "unlocks": null
+    },
+    {
+      "level": 83,
+      "adr": 664,
+      "unlocks": null
+    },
+    {
+      "level": 84,
+      "adr": 667,
+      "unlocks": null
+    },
+    {
+      "level": 85,
+      "adr": 670,
+      "unlocks": null
+    },
+    {
+      "level": 86,
+      "adr": 673,
+      "unlocks": null
+    },
+    {
+      "level": 87,
+      "adr": 676,
+      "unlocks": null
+    },
+    {
+      "level": 88,
+      "adr": 679,
+      "unlocks": null
+    },
+    {
+      "level": 89,
+      "adr": 682,
+      "unlocks": null
+    },
+    {
+      "level": 90,
+      "adr": 685,
+      "unlocks": null
+    },
+    {
+      "level": 91,
+      "adr": 688,
+      "unlocks": null
+    },
+    {
+      "level": 92,
+      "adr": 691,
+      "unlocks": null
+    },
+    {
+      "level": 93,
+      "adr": 694,
+      "unlocks": null
+    },
+    {
+      "level": 94,
+      "adr": 697,
+      "unlocks": null
+    },
+    {
+      "level": 95,
+      "adr": 700,
+      "unlocks": null
+    },
+    {
+      "level": 96,
+      "adr": 703,
+      "unlocks": null
+    },
+    {
+      "level": 97,
+      "adr": 706,
+      "unlocks": null
+    },
+    {
+      "level": 98,
+      "adr": 709,
+      "unlocks": null
+    },
+    {
+      "level": 99,
+      "adr": 712,
+      "unlocks": null
+    },
+    {
+      "level": 100,
+      "adr": 715,
+      "unlocks": null
+    }
+  ]
+}

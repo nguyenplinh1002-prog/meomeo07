@@ -1,0 +1,73 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Đời sống",
+      "Hoạt động MVP v1.3 mục 7.5A"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "rules": {
+    "ap": 0,
+    "cash": 0,
+    "rewardedPerDay": 2,
+    "stress": -2,
+    "followersPerPopularity": 10,
+    "negativeCommentText": "Từ Rank 2, bài đăng có thưởng có thể gặp bình luận tiêu cực: bài đó không được Followers (tab Danh tiếng và PNP, DX47). Introverted từ 45 điểm cũng làm Popularity từ bài đăng ít đi."
+  },
+  "topics": [
+    {
+      "id": "POST_COOKING",
+      "name": "Khoe thành quả nấu ăn",
+      "followers": {
+        "min": 4,
+        "max": 8
+      },
+      "tone": "Hài hước",
+      "sample": "Tự câu cá rồi tự nấu nồi súp cá hồng, nếu không làm nghệ sĩ chắc mình mở quán ăn được rồi."
+    },
+    {
+      "id": "POST_PRACTICE",
+      "name": "Vừa tập khuya / Hậu trường",
+      "followers": {
+        "min": 3,
+        "max": 7
+      },
+      "tone": "Quyết tâm",
+      "sample": "Giọng hơi khàn một chút nhưng hôm nay đã xử lý được đoạn khó. Cố lên!"
+    },
+    {
+      "id": "POST_FLOWER",
+      "name": "Khoe bình hoa mới cắm",
+      "followers": {
+        "min": 2,
+        "max": 5
+      },
+      "tone": "Thư giãn",
+      "sample": "Cuối ngày tự thưởng cho mình một góc nhỏ thật bình yên bên ban công hoa giấy."
+    },
+    {
+      "id": "POST_HARBOR",
+      "name": "Thư giãn phố cảng (Câu cá / Đánh cờ)",
+      "followers": {
+        "min": 3,
+        "max": 6
+      },
+      "tone": "Ấm áp",
+      "sample": "Chiều nay ra Bờ Kè câu cá và đấu một ván cờ ở Quảng trường, thấy lòng nhẹ hẳn!"
+    },
+    {
+      "id": "POST_RARE_FISH",
+      "name": "Khoe cá hiếm (mở khi câu được Cá Anh Vũ Sóng Bạc)",
+      "followers": {
+        "min": 5,
+        "max": 8
+      },
+      "tone": "Hào hứng",
+      "sample": "Hai giờ sáng, cả Bờ Kè chỉ còn mình với con cá này. Đáng từng phút chờ!",
+      "unlock": {
+        "fishCaught": "FISH_CA_CHEP_BIEN"
+      }
+    }
+  ]
+}

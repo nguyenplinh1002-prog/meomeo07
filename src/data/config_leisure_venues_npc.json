@@ -1,0 +1,134 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Đời sống"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "activities": [
+    {
+      "id": "LEISURE_REST",
+      "name": "Nghỉ ngơi",
+      "ap": 4,
+      "cashDelta": 0,
+      "stress": -18,
+      "dailyLimit": 1,
+      "unlock": {
+        "prologueDone": true
+      },
+      "ruleText": "1 lần/ngày",
+      "note": "Đang trưng bình hoa thì thêm −3, tổng −21. Mã LEISURE_REST",
+      "extraStressWithFlower": -3
+    },
+    {
+      "id": "LEISURE_GYM",
+      "name": "Gym Cảng Gió",
+      "ap": 4,
+      "cashDelta": -20,
+      "stress": -4,
+      "dailyLimit": 1,
+      "unlock": {
+        "careerRank": 2
+      },
+      "ruleText": "Rank 2; 1 lần/ngày",
+      "note": "Được quay Sự kiện 14. Mã LEISURE_GYM"
+    },
+    {
+      "id": "LEISURE_LIGHTHOUSE",
+      "name": "Dạo Đồi Hải Đăng",
+      "ap": 2,
+      "cashDelta": 0,
+      "stress": -4,
+      "dailyLimit": 1,
+      "unlock": {
+        "careerRank": 2
+      },
+      "ruleText": "Rank 2; 1 lần/ngày",
+      "note": "Được quay Sự kiện 13. Mã LEISURE_LIGHTHOUSE"
+    },
+    {
+      "id": "LEISURE_EATOUT",
+      "name": "Ăn mì Hẻm Khói Bếp",
+      "ap": 0,
+      "cashDelta": -30,
+      "stress": -8,
+      "dailyLimit": 1,
+      "unlock": {
+        "chapterDone": 1
+      },
+      "ruleText": "Xong Chương 1; 1 lần/ngày, tính vào trần 2 món",
+      "note": "Không có buff. Mã LEISURE_EATOUT",
+      "countsTowardDishLimit": true
+    },
+    {
+      "id": "CHESS_FIRST_WIN",
+      "name": "Thắng cờ ván đầu ngày",
+      "ap": 0,
+      "cashDelta": 20,
+      "stress": -5,
+      "dailyLimit": 1,
+      "unlock": {
+        "location": "LOC_QUANG_TRUONG"
+      },
+      "ruleText": "1 lần/ngày; các ván sau không thưởng",
+      "note": "4 môn: CHESS_CARO, CHESS_XIANGQI, CHESS_GO, CHESS_O_AN_QUAN. Kèm 1 mẩu tin đồn phố cảng"
+    },
+    {
+      "id": "LEISURE_STATUS_POST",
+      "name": "Bài đăng có thưởng",
+      "ap": 0,
+      "cashDelta": 0,
+      "stress": -2,
+      "dailyLimit": 2,
+      "unlock": {
+        "prologueDone": true
+      },
+      "ruleText": "2 bài/ngày",
+      "note": "+2 đến +8 Followers, bảng dưới. Mã LEISURE_STATUS_POST"
+    },
+    {
+      "id": "LEISURE_WATER_PLANTS",
+      "name": "Tưới cây ban công",
+      "ap": 0,
+      "cashDelta": 0,
+      "stress": -2,
+      "dailyLimit": 1,
+      "unlock": {
+        "prologueDone": true
+      },
+      "ruleText": "1 lần/ngày",
+      "note": null
+    },
+    {
+      "id": "LEISURE_NPC_CHAT",
+      "name": "Trò chuyện NPC",
+      "ap": 1,
+      "cashDelta": 0,
+      "stress": 0,
+      "dailyLimit": 3,
+      "unlock": {
+        "chapterDone": 1,
+        "npcMet": true
+      },
+      "ruleText": "3 lượt/ngày, mỗi NPC 1 lượt",
+      "note": "+1 Affinity, +1 Familiarity; được quay sự kiện. Mã LEISURE_NPC_CHAT",
+      "affinity": 1,
+      "familiarity": 1
+    },
+    {
+      "id": "LEISURE_NPC_GIFT",
+      "name": "Tặng quà NPC",
+      "ap": 0,
+      "cashDelta": 0,
+      "stress": 0,
+      "dailyLimit": 1,
+      "unlock": {
+        "chapterDone": 1,
+        "npcMet": true
+      },
+      "ruleText": "1 món có thưởng cho mỗi NPC mỗi ngày",
+      "note": "Affinity theo món, xem tab Quan hệ và tính cách. Mã LEISURE_NPC_GIFT"
+    }
+  ]
+}

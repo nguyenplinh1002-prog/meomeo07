@@ -1,0 +1,200 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Đời sống"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "rules": {
+    "maxDishesPerDay": 2,
+    "maxActiveBuffs": 1,
+    "newBuffReplacesOld": true,
+    "text": "Nguồn: Hoạt động 7.4. Tối đa 2 món/ngày. Chỉ 1 buff có hiệu lực, món mới ghi đè món cũ."
+  },
+  "dishes": [
+    {
+      "id": "COOK_TRA_GUNG",
+      "name": "Trà Mật Ong Gừng Ấm",
+      "ap": 0,
+      "cashDelta": -20,
+      "stress": -5,
+      "fish": null,
+      "ingredientsText": "1 Gói Trà Gừng (20 Cash)",
+      "buff": {
+        "stressReductionPct": 0.25,
+        "skills": [
+          "skill_vocal"
+        ],
+        "sessions": 1
+      },
+      "gift": null,
+      "effectText": "Giảm 25% Stress buổi tập Vocal kế tiếp"
+    },
+    {
+      "id": "COOK_SALAD_RONG",
+      "name": "Salad Rong Biển Ăn Kiêng",
+      "ap": 0,
+      "cashDelta": -18,
+      "stress": -5,
+      "fish": null,
+      "ingredientsText": "1 Rau củ & Rong biển (18 Cash)",
+      "buff": {
+        "stressReductionPct": 0.2,
+        "skills": [
+          "skill_dance",
+          "skill_expr"
+        ],
+        "sessions": 1
+      },
+      "gift": null,
+      "effectText": "Giảm 20% Stress buổi tập Dance / Expression & Body kế tiếp"
+    },
+    {
+      "id": "COOK_COM_NAM",
+      "name": "Cơm Nắm Cá Cơm Rim",
+      "ap": 0,
+      "cashDelta": -10,
+      "stress": -6,
+      "fish": "FISH_CA_COM",
+      "ingredientsText": "1 Cá Cơm Biển + 1 Gạo (10 Cash)",
+      "buff": {
+        "stressReductionPct": 0.2,
+        "skills": [
+          "skill_dance"
+        ],
+        "sessions": 1
+      },
+      "gift": null,
+      "effectText": "Giảm 20% Stress buổi tập Dance kế tiếp"
+    },
+    {
+      "id": "COOK_CHAO_CA",
+      "name": "Cháo Cá Mòi Nóng (Ăn đêm)",
+      "ap": 1,
+      "cashDelta": -15,
+      "stress": -7,
+      "fish": "FISH_CA_MOI",
+      "ingredientsText": "1 Cá Mòi Bạc + 1 Gia vị (15 Cash)",
+      "buff": null,
+      "gift": {
+        "npcs": "all",
+        "affinity": 4
+      },
+      "effectText": "Ăn hồi Stress hoặc đóng hộp tặng bất kỳ NPC (+4 Affinity)"
+    },
+    {
+      "id": "COOK_BANH_FLAN",
+      "name": "Bánh Flan Caramel Sữa Tươi",
+      "ap": 1,
+      "cashDelta": -25,
+      "stress": -7,
+      "fish": null,
+      "ingredientsText": "1 Trứng & Sữa tươi (25 Cash)",
+      "buff": {
+        "stressReductionPct": 0.15,
+        "skills": [
+          "skill_charisma",
+          "skill_artistry"
+        ],
+        "sessions": 1
+      },
+      "gift": {
+        "npcs": [
+          "Tiểu Mai",
+          "Chị Hạ Vy"
+        ],
+        "affinity": 5
+      },
+      "effectText": "Giảm 15% Stress buổi tập Charisma / Artistry hoặc tặng Tiểu Mai / Chị Hạ Vy (+5 Affinity)"
+    },
+    {
+      "id": "COOK_CA_KHO",
+      "name": "Cá Nục Kho Tiêu (Cơm nhà)",
+      "ap": 1,
+      "cashDelta": -15,
+      "stress": -8,
+      "fish": "FISH_CA_NUC",
+      "ingredientsText": "1 Cá Nục Xanh + 1 Gia vị (15 Cash)",
+      "buff": null,
+      "gift": {
+        "npcs": [
+          "Chú Bảy",
+          "A Hùng"
+        ],
+        "affinity": 5
+      },
+      "effectText": "Ăn hồi Stress hoặc đóng hộp tặng Chú Bảy / A Hùng (+5 Affinity)"
+    },
+    {
+      "id": "COOK_CA_NUONG",
+      "name": "Cá Chim Nướng Muối Ớt",
+      "ap": 1,
+      "cashDelta": -15,
+      "stress": -9,
+      "fish": "FISH_CA_CHIM",
+      "ingredientsText": "1 Cá Chim Trắng + 1 Gia vị (15 Cash)",
+      "buff": {
+        "stressReductionPct": 0.2,
+        "skills": [
+          "skill_stage",
+          "skill_acting"
+        ],
+        "sessions": 1
+      },
+      "gift": null,
+      "effectText": "Giảm 20% Stress buổi tập Stage Presence / Acting kế tiếp"
+    },
+    {
+      "id": "COOK_SUP_CA",
+      "name": "Súp Cá Hồng Vịnh Lam",
+      "ap": 1,
+      "cashDelta": -15,
+      "stress": -10,
+      "fish": "FISH_CA_HONG",
+      "ingredientsText": "1 Cá Hồng Vịnh Lam + 1 Gia vị (15 Cash)",
+      "buff": {
+        "stressReductionPct": 0.15,
+        "skills": "all",
+        "sessions": 1
+      },
+      "gift": null,
+      "effectText": "Giảm 15% Stress cho mọi buổi tập kế tiếp"
+    },
+    {
+      "id": "COOK_BUN_CA",
+      "name": "Bún Cá Thu Thanh Lam",
+      "ap": 1,
+      "cashDelta": -20,
+      "stress": -11,
+      "fish": "FISH_CA_THU",
+      "ingredientsText": "1 Cá Thu Phấn + 1 Bún tươi (20 Cash)",
+      "buff": {
+        "stressReductionPct": 0.2,
+        "skills": [
+          "skill_diction",
+          "skill_improv"
+        ],
+        "sessions": 1
+      },
+      "gift": null,
+      "effectText": "Giảm 20% Stress buổi tập Diction / Improvisation kế tiếp"
+    },
+    {
+      "id": "COOK_MUC_HAP",
+      "name": "Mực Ống Hấp Gừng",
+      "ap": 1,
+      "cashDelta": -15,
+      "stress": -12,
+      "fish": "FISH_MUC_ONG",
+      "ingredientsText": "1 Mực Ống Đêm + 1 Gừng tươi (15 Cash)",
+      "buff": {
+        "stressReductionPct": 0.25,
+        "skills": "all",
+        "sessions": 1
+      },
+      "gift": null,
+      "effectText": "Giảm 25% Stress cho mọi buổi tập kế tiếp"
+    }
+  ]
+}

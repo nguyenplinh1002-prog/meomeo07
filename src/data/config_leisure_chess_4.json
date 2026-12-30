@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Đời sống",
+      "Hoạt động MVP v1.3 mục 7.3"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "rules": {
+    "ap": 0,
+    "cash": 0,
+    "location": "LOC_QUANG_TRUONG",
+    "firstWinPerDay": {
+      "stress": -5,
+      "cashReward": 20,
+      "rumor": 1
+    },
+    "laterGamesReward": false
+  },
+  "games": [
+    {
+      "id": "CHESS_CARO",
+      "name": "Cờ Caro (Gomoku)",
+      "opponent": "Ông Tư Hưu Trí",
+      "rule": "Bàn 9 × 9 (mặc định Mobile) hoặc 12 × 12, đủ 5 quân liên tiếp để thắng",
+      "winLine": "Cháu tinh mắt lắm! Làm nghệ sĩ mà giữ được cái đầu lạnh thế này là ổn rồi."
+    },
+    {
+      "id": "CHESS_XIANGQI",
+      "name": "Cờ Tướng",
+      "opponent": "Chú Sáu Xe Ôm",
+      "rule": "Đấu AI bàn chuẩn (mức Dễ/Vừa) hoặc giải Thế cờ tàn 3–5 nước chiếu bí",
+      "winLine": "Nước pháo đầu vừa rồi hiểm thật! Mai lại ra đây làm ván nữa nhé!"
+    },
+    {
+      "id": "CHESS_GO",
+      "name": "Cờ Vây 9×9",
+      "opponent": "Cô Giáo Hưu Trí Mai",
+      "rule": "Bàn mini 9 × 9 gọn gàng trên màn hình dọc, tính đất phân thắng bại nhanh",
+      "winLine": "Cờ vây cần sự kiên nhẫn, con đường nghệ thuật của cháu cũng vậy đấy."
+    },
+    {
+      "id": "CHESS_O_AN_QUAN",
+      "name": "Ô Ăn Quan",
+      "opponent": "Bé Nam & Nhóm Trẻ Con",
+      "rule": "Luật dân gian 10 ô dân – 2 ô quan rải sỏi chạm trực tiếp từng ô, nhịp vui nhộn",
+      "winLine": "Ái chà, anh/chị tính nước ăn quan đỉnh quá, bọn em chịu thua luôn!"
+    }
+  ]
+}

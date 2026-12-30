@@ -1,0 +1,601 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Bảng chỉ số chi tiết v1.0",
+    "tabs": [
+      "Mở khóa"
+    ],
+    "note": "Không sửa tay. Muốn đổi số thì sửa Bảng chỉ số rồi xuất lại. status=tam là số chưa chốt. ap, cashCost là phần trả; cashReward, apReward là phần nhận; cashDelta và stress có dấu: âm là giảm. unlock.textOnly=true: điều kiện chưa có dạng dữ liệu, coi là ĐANG KHÓA cho tới khi viết luật."
+  },
+  "locations": [
+    {
+      "id": "LOC_ROOM_402",
+      "name": "Căn gác mái 402",
+      "unlock": {
+        "prologueDone": true,
+        "text": "Xong Prologue",
+        "extraText": null
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Tự luyện, nghỉ ngơi, nấu ăn, cắm hoa, đăng bài"
+    },
+    {
+      "id": "LOC_SAO_MAI",
+      "name": "Sao Mai 24/7",
+      "unlock": {
+        "chapterDone": 1,
+        "text": "Xong Chương 1",
+        "extraText": null
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Làm thêm, mua nguyên liệu"
+    },
+    {
+      "id": "LOC_HEM_KHOI_BEP",
+      "name": "Hẻm Khói Bếp",
+      "unlock": {
+        "chapterDone": 1,
+        "text": "Xong Chương 1",
+        "extraText": null
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Làm thêm, ăn mì"
+    },
+    {
+      "id": "LOC_CHO_THANH_LAM",
+      "name": "Chợ Thanh Lam",
+      "unlock": {
+        "chapterDone": 1,
+        "text": "Xong Chương 1",
+        "extraText": null
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Mua mồi, nguyên liệu, hoa, quà"
+    },
+    {
+      "id": "LOC_QUANG_TRUONG",
+      "name": "Quảng trường Thanh Lam",
+      "unlock": {
+        "chapterDone": 1,
+        "text": "Xong Chương 1",
+        "extraText": "Biểu diễn phố cảng cần Rank 2"
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Chơi cờ, gig biểu diễn"
+    },
+    {
+      "id": "LOC_BO_KE",
+      "name": "Bờ Kè Hoàng Hôn",
+      "unlock": {
+        "chapterDone": 1,
+        "text": "Xong Chương 1",
+        "extraText": "Biểu diễn phố cảng cần Rank 2"
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Câu cá, mua mồi, gig biểu diễn"
+    },
+    {
+      "id": "LOC_TIEM_VAI",
+      "name": "Tiệm Vải Nắng Chiều",
+      "unlock": {
+        "chapterDone": 2,
+        "text": "Xong Chương 2",
+        "extraText": null
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Mua trang phục, sửa đồ"
+    },
+    {
+      "id": "LOC_XUONG_SONG",
+      "name": "Xưởng Sóng",
+      "unlock": {
+        "chapterDone": 2,
+        "text": "Xong Chương 2",
+        "extraText": null
+      },
+      "lockStressAtLeast": {
+        "training": 90,
+        "portfolio": 80,
+        "debut": 80
+      },
+      "activitiesText": "Thuê phòng tập, Portfolio, thu âm Debut"
+    },
+    {
+      "id": "LOC_CASTING_CENTER",
+      "name": "Trung tâm Casting",
+      "unlock": {
+        "careerRank": 2,
+        "text": "Career Rank 2",
+        "extraText": null
+      },
+      "lockStressAtLeast": 80,
+      "activitiesText": "Casting, sơ tuyển Show"
+    },
+    {
+      "id": "LOC_PHONG_TRA",
+      "name": "Phòng trà Mộc Thanh",
+      "unlock": {
+        "careerRank": 2,
+        "text": "Career Rank 2",
+        "extraText": "Theo từng gig"
+      },
+      "lockStressAtLeast": {
+        "gig": 90,
+        "mentor": 70
+      },
+      "activitiesText": "Gig hát lót; Mentor nhánh Solo (Rank 3)"
+    },
+    {
+      "id": "LOC_CA_PHE_MAN_TRAP",
+      "name": "Cà phê Màn Trập",
+      "unlock": {
+        "careerRank": 2,
+        "text": "Career Rank 2",
+        "extraText": "Theo từng gig"
+      },
+      "lockStressAtLeast": {
+        "gig": 90,
+        "mentor": 70
+      },
+      "activitiesText": "Gig diễn quần chúng; Mentor nhánh Actor (Rank 3)"
+    },
+    {
+      "id": "LOC_RAP_BONG_BIEN",
+      "name": "Rạp Bóng Biển",
+      "unlock": {
+        "careerRank": 2,
+        "text": "Career Rank 2",
+        "extraText": "Theo từng gig"
+      },
+      "lockStressAtLeast": {
+        "gig": 90
+      },
+      "activitiesText": "Gig lồng tiếng (Actor)"
+    },
+    {
+      "id": "LOC_HOC_VIEN",
+      "name": "Học viện Thanh Lam",
+      "unlock": {
+        "careerRank": 2,
+        "adr": 300,
+        "level": 9,
+        "text": "Career Rank 2",
+        "extraText": "ADR ≥ 300 (Level 9)"
+      },
+      "lockStressAtLeast": 70,
+      "activitiesText": "Lớp học 2 lượt/ngày"
+    },
+    {
+      "id": "LOC_GYM_CANG_GIO",
+      "name": "CLB Thể hình Cảng Gió",
+      "unlock": {
+        "careerRank": 2,
+        "text": "Career Rank 2",
+        "extraText": null
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Gym hồi Stress"
+    },
+    {
+      "id": "LOC_DOI_HAI_DANG",
+      "name": "Đồi Hải Đăng",
+      "unlock": {
+        "careerRank": 2,
+        "text": "Career Rank 2",
+        "extraText": null
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Dạo bộ hồi Stress"
+    },
+    {
+      "id": "LOC_SONG_BAC",
+      "name": "Chung cư Sóng Bạc",
+      "unlock": {
+        "careerRank": 5,
+        "text": "Career Rank 5",
+        "extraText": "Trả 3.000 Cash một lần",
+        "moveCostCash": 3000
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": "Nhà mới: tự luyện hiệu quả hơn"
+    },
+    {
+      "id": "LOC_POST_MVP_CITIES",
+      "name": "Helios, Hổ Phách, Neonis, Aurelia",
+      "unlock": {
+        "postMvp": true,
+        "text": "Sau MVP",
+        "extraText": null
+      },
+      "lockStressAtLeast": null,
+      "activitiesText": null
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT_PORTFOLIO_SOLO",
+      "name": "Portfolio Solo: bản demo",
+      "unlock": {
+        "chapterDone": 2,
+        "skills": {
+          "skill_vocal": 10,
+          "skill_artistry": 8
+        },
+        "text": "Xong Chương 2",
+        "extraText": "Vocal ≥ 10, Artistry ≥ 8"
+      },
+      "lockStressAtLeast": 80,
+      "note": "1 lần; bắt buộc cho Rank 2"
+    },
+    {
+      "id": "ACT_PORTFOLIO_ACTOR",
+      "name": "Portfolio Actor: showreel",
+      "unlock": {
+        "chapterDone": 2,
+        "skills": {
+          "skill_acting": 10,
+          "skill_improv": 8
+        },
+        "text": "Xong Chương 2",
+        "extraText": "Acting ≥ 10, Improvisation ≥ 8"
+      },
+      "lockStressAtLeast": 80,
+      "note": "1 lần; bắt buộc cho Rank 2"
+    },
+    {
+      "id": "GIG_LOUNGE",
+      "name": "Hát lót Phòng trà Mộc Thanh",
+      "unlock": {
+        "careerRank": 2,
+        "skills": {
+          "skill_vocal": 15
+        },
+        "text": "Career Rank 2",
+        "extraText": "Vocal ≥ 15"
+      },
+      "lockStressAtLeast": 90,
+      "note": "Solo"
+    },
+    {
+      "id": "GIG_EXTRA",
+      "name": "Diễn quần chúng / TVC",
+      "unlock": {
+        "careerRank": 2,
+        "skills": {
+          "skill_acting": 15
+        },
+        "text": "Career Rank 2",
+        "extraText": "Acting ≥ 15"
+      },
+      "lockStressAtLeast": 90,
+      "note": "Actor"
+    },
+    {
+      "id": "GIG_INDIE_COVER",
+      "name": "Biểu diễn phố cảng / Cover",
+      "unlock": {
+        "careerRank": 2,
+        "skills": {
+          "skill_stage": 12
+        },
+        "text": "Career Rank 2",
+        "extraText": "Stage Presence ≥ 12"
+      },
+      "lockStressAtLeast": 90,
+      "note": "Solo"
+    },
+    {
+      "id": "GIG_VOICE_SHORT",
+      "name": "Lồng tiếng phim sinh viên",
+      "unlock": {
+        "careerRank": 2,
+        "skills": {
+          "skill_diction": 12
+        },
+        "text": "Career Rank 2",
+        "extraText": "Diction ≥ 12"
+      },
+      "lockStressAtLeast": 90,
+      "note": "Actor"
+    },
+    {
+      "id": "TRAIN_MENTOR",
+      "name": "Kèm riêng Mentor",
+      "unlock": {
+        "careerRank": 3,
+        "text": "Career Rank 3",
+        "extraText": "Một trong hai: đã gặp Quý nhân Mốc 2 (cần 80 PNP), hoặc Professional Respect ≥ 10 với Nhạc sĩ Phong (Solo) / Đạo diễn Gia Hân (Actor)",
+        "anyOf": [
+          {
+            "patronMilestone": 2,
+            "pnp": 80
+          },
+          {
+            "professionalRespect": 10
+          }
+        ]
+      },
+      "lockStressAtLeast": 70,
+      "note": "Mốc PNP và ngưỡng Professional Respect đã chốt (DX09)"
+    },
+    {
+      "id": "ACT_CASTING_HAI_AU",
+      "name": "Casting của Hải Âu (Independent Agency)",
+      "unlock": {
+        "careerRank": 2,
+        "text": "Career Rank 2",
+        "extraText": "Portfolio đầu tay; kỹ năng chính ≥ 20, hai kỹ năng còn lại của đợt ≥ 12",
+        "portfolioFirst": true,
+        "mainSkillMin": 20,
+        "otherSkillsMin": 12
+      },
+      "lockStressAtLeast": 80,
+      "note": "Mọi điều kiện đã chốt (DX15)"
+    },
+    {
+      "id": "ACT_CASTING_MID",
+      "name": "Casting của Tinh Vân, Vọng Âm, Rừng Phong (sau MVP)",
+      "unlock": {
+        "careerRank": 4,
+        "level": 23,
+        "text": "Career Rank 4",
+        "extraText": "Level 23, Portfolio đầu tay; kỹ năng chính ≥ 95, hai kỹ năng còn lại của đợt ≥ 55; Reputation ≥ 55",
+        "postMvp": true,
+        "portfolioFirst": true,
+        "mainSkillMin": 95,
+        "otherSkillsMin": 55,
+        "reputation": 55
+      },
+      "lockStressAtLeast": 80,
+      "note": "Tự chọn công ty, không cần từng ở Hải Âu"
+    },
+    {
+      "id": "ACT_CASTING_SOLARIS",
+      "name": "Casting của Solaris (sau MVP)",
+      "unlock": {
+        "careerRank": 5,
+        "level": 42,
+        "text": "Career Rank 5",
+        "extraText": "Level 42, Portfolio đầu tay; kỹ năng chính ≥ 200, hai kỹ năng còn lại của đợt ≥ 120; Reputation ≥ 65",
+        "postMvp": true,
+        "portfolioFirst": true,
+        "mainSkillMin": 200,
+        "otherSkillsMin": 120,
+        "reputation": 65
+      },
+      "lockStressAtLeast": 80,
+      "note": "Tự chọn công ty, không cần từng ở công ty khác"
+    },
+    {
+      "id": "ACT_SHOW_REGIONAL",
+      "name": "Sơ tuyển Show khu vực",
+      "unlock": {
+        "careerRank": 2,
+        "text": "Career Rank 2",
+        "extraText": "Kỹ năng chủ lực ≥ 14",
+        "mainSkillMin": 14
+      },
+      "lockStressAtLeast": 80,
+      "note": "Mùa mới mỗi 2 tuần game. Đã vào Bán kết thì đậu hay trượt cũng không thi lại. Luật chi tiết ở tài liệu Casting và Show sống còn",
+      "status": "tam"
+    },
+    {
+      "id": "ACT_PNP_MILESTONE",
+      "name": "Mốc PNP (Route C)",
+      "unlock": {
+        "text": "Đủ PNP của mốc",
+        "extraText": "30 / 80 / 150 / 260 / 400 PNP",
+        "pnpMilestones": [
+          30,
+          80,
+          150,
+          260,
+          400
+        ]
+      },
+      "lockStressAtLeast": 80,
+      "note": "Không cần Rank. Mốc 4 và 5 còn xét Portfolio, Rank, Level và kỹ năng theo công ty (tab Xét duyệt)"
+    },
+    {
+      "id": "ACT_DEBUT",
+      "name": "Dự án Debut",
+      "unlock": {
+        "careerRank": 3,
+        "text": "Career Rank 3",
+        "extraText": "Xem tab Career Rank",
+        "see": "config_career_rank.json#debutRequirement"
+      },
+      "lockStressAtLeast": 80,
+      "note": "1 lần"
+    },
+    {
+      "id": "ACT_LOCAL_AD",
+      "name": "Quảng cáo địa phương (sau MVP)",
+      "unlock": {
+        "careerRank": 4,
+        "text": "Career Rank 4",
+        "extraText": "Hai lần quay cách nhau ít nhất 15 ngày game (7,5 ngày thực); tối đa 2 hợp đồng mới mỗi 30 ngày game",
+        "postMvp": true
+      },
+      "lockStressAtLeast": 80,
+      "note": "1 buổi quay: 500 Cash, +12 Commercial Value"
+    },
+    {
+      "id": "ACT_BASIC_TRAIN_JOB",
+      "name": "Tự luyện, làm thêm",
+      "unlock": {
+        "prologueDone": true,
+        "text": "Prologue / Chương 1",
+        "extraText": null,
+        "see": "config_training_venues.json, config_economy_gigs.json"
+      },
+      "lockStressAtLeast": 90,
+      "note": null
+    },
+    {
+      "id": "ACT_GROUP4",
+      "name": "Mọi hoạt động Nhóm 4",
+      "unlock": {
+        "text": "Theo địa điểm",
+        "extraText": null,
+        "see": "locations và config_leisure_*.json"
+      },
+      "lockStressAtLeast": null,
+      "note": "Luôn còn đường hồi Stress"
+    }
+  ],
+  "features": [
+    {
+      "id": "FEAT_QUICK_PRACTICE",
+      "name": "Tập nhanh",
+      "unlock": {
+        "text": "Đạt Hạng S đủ 5 lần ở kỹ năng đó",
+        "sRanksInSkill": 5
+      },
+      "detail": "Mở riêng từng kỹ năng; luôn tính Hạng B, không có −2 Stress"
+    },
+    {
+      "id": "FEAT_TRUTH_NOTEBOOK",
+      "name": "Sổ Tay Sự Thật",
+      "unlock": {
+        "chapterDone": 3,
+        "text": "Xong Chương 3 (Phần 3.4)",
+        "storyPart": "3.4"
+      },
+      "detail": "0 AP"
+    },
+    {
+      "id": "FEAT_PUBLIC_PERSONA",
+      "name": "Nhân thiết công chúng",
+      "unlock": {
+        "text": "Chương 6, Phần 6.3",
+        "storyPart": "6.3"
+      },
+      "detail": "Chọn 1 trong 3: Thực lực, Cá tính, Gần gũi"
+    },
+    {
+      "id": "FEAT_NPC_SOCIAL",
+      "name": "Trò chuyện, tặng quà NPC",
+      "unlock": {
+        "chapterDone": 1,
+        "text": "Xong Chương 1"
+      },
+      "detail": "Với NPC đã gặp"
+    },
+    {
+      "id": "FEAT_FANDOM",
+      "name": "Fandom cơ bản, Fan Loyalty",
+      "unlock": {
+        "careerRank": 4,
+        "text": "Career Rank 4"
+      },
+      "detail": "Fan Loyalty bắt đầu ở 30"
+    },
+    {
+      "id": "FEAT_PERIODIC_AWARDS",
+      "name": "Đề cử giải định kỳ",
+      "unlock": {
+        "careerRank": 5,
+        "text": "Career Rank 5"
+      },
+      "detail": "Điều kiện từng giải ở tab Xét duyệt. Riêng Tân Binh Xuất Sắc Nhất mở từ Rank 4"
+    },
+    {
+      "id": "FEAT_RECOMMENDATION_LETTER",
+      "name": "Thư giới thiệu",
+      "unlock": {
+        "text": "Học đủ 10 buổi ở Học viện Thanh Lam",
+        "academySessions": 10
+      },
+      "detail": "Một lần; +2 điểm cho một buổi Casting của công ty bất kỳ (tab Xét duyệt)"
+    },
+    {
+      "id": "FEAT_POST_RARE_FISH",
+      "name": "Bài đăng \"Khoe cá hiếm\"",
+      "unlock": {
+        "text": "Câu được Cá Anh Vũ Sóng Bạc",
+        "fishCaught": "FISH_CA_CHEP_BIEN"
+      },
+      "detail": null
+    },
+    {
+      "id": "FEAT_PERSONALITY_NAME",
+      "name": "Tên tính cách ở hồ sơ nhân vật",
+      "unlock": {
+        "text": "Có tính cách từ 40 điểm",
+        "personalityPoint": 40
+      },
+      "detail": "Tối đa hai tên, mỗi tên kèm một màu (xanh, vàng, đỏ), không có con số. Xét lại lúc 00:00 giờ Việt Nam"
+    },
+    {
+      "id": "FEAT_SCANDAL",
+      "name": "Chuyện thị phi, bình luận tiêu cực, Antifan",
+      "unlock": {
+        "careerRank": 2,
+        "text": "Career Rank 2"
+      },
+      "detail": "Luật ở tab Sự kiện ngẫu nhiên và tab Danh tiếng và PNP"
+    },
+    {
+      "id": "FEAT_TREND_SCREEN",
+      "name": "Màn hình Xu hướng",
+      "unlock": {
+        "careerRank": 3,
+        "text": "Career Rank 3"
+      },
+      "detail": "Hiện nhóm concept đang lên và đang nguội của kỳ này và kỳ sau"
+    },
+    {
+      "id": "FEAT_PROMO_PACK",
+      "name": "Gói quảng bá",
+      "unlock": {
+        "text": "Dự án Debut",
+        "debutStarted": true
+      },
+      "detail": "Khu phố, Thành phố từ Debut; Toàn quốc từ Rank 5; Phủ sóng từ Rank 6"
+    }
+  ],
+  "titles": [
+    {
+      "id": "TITLE_KE_TRO_VE",
+      "name": "Kẻ Trở Về",
+      "type": "Ẩn",
+      "unlockText": "Xong Chương 3"
+    },
+    {
+      "id": "FRAME_NHAT_THUC",
+      "name": "Khung hồ sơ Ánh Đèn Nhật Thực",
+      "type": "Khung hồ sơ",
+      "unlockText": "Xong Chương 10"
+    },
+    {
+      "id": "TITLE_ANH_DEN_KHONG_TAT",
+      "name": "Ánh Đèn Không Tắt",
+      "type": "Danh hiệu",
+      "unlockText": "Xong 10 dự án liên tiếp, không hủy, dù từng bị tụt Public Sentiment"
+    },
+    {
+      "id": "TITLE_KE_PHA_LUAT_NGAM",
+      "name": "Kẻ Phá Luật Ngầm",
+      "type": "Danh hiệu",
+      "unlockText": "Đạt Rank 5 theo đường tự lực, không ký Major Agency"
+    },
+    {
+      "id": "TITLE_NGUOI_GIU_BONG_DEM",
+      "name": "Người Giữ Bóng Đêm",
+      "type": "Ẩn",
+      "unlockText": "20 ca Sao Mai 24/7 và xong tuyến Đức Anh"
+    },
+    {
+      "id": "TITLE_THAM_TU_ANH_DEN",
+      "name": "Thám Tử Ánh Đèn",
+      "type": "Ẩn",
+      "unlockText": "Trả lời đúng ngay lần đầu mọi câu \"Chỉ Ra Điểm Vô Lý\" trong Quyển 1"
+    },
+    {
+      "id": "TITLE_NGUOI_TRUYEN_LUA",
+      "name": "Người Truyền Lửa",
+      "type": "Danh hiệu",
+      "unlockText": "Cảnh Rank 8, lựa chọn A"
+    }
+  ]
+}
