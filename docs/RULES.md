@@ -20,6 +20,15 @@ GIAO DIỆN
 - Vùng chạm tối thiểu 44 px. Hiện chi phí trước khi trừ.
 - Mọi chữ trên màn hình là tiếng Việt có dấu.
 
+ĐĂNG NHẬP & TÀI KHOẢN
+- Hỗ trợ đăng ký bằng tên đăng nhập, email và mật khẩu (tối thiểu 8 ký tự); đăng nhập bằng một ô "Tên đăng nhập hoặc email" và mật khẩu.
+- Tên đăng nhập dài 3 đến 20 ký tự gồm a-z, 0-9 và dấu gạch dưới (_), không phân biệt hoa thường, không trùng, lưu ở bảng public.profiles (user_id khóa chính, username UNIQUE, bật RLS và không tạo policy).
+- Đăng ký/đăng nhập mật khẩu đi qua POST /api/auth/register và POST /api/auth/login; server đổi tên đăng nhập sang email, gọi Supabase Auth bằng SUPABASE_PUBLISHABLE_KEY và không dùng khóa sb_secret.
+- Không tự lưu mật khẩu vào bảng, không ghi mật khẩu ra log, không bao giờ trả email của người khác.
+- Sai tên đăng nhập hay sai mật khẩu đều báo chung: "Tên đăng nhập hoặc mật khẩu không đúng", và giới hạn số lần thử sai liên tiếp.
+- Nếu đăng ký xong nhưng chưa lưu được tên đăng nhập thì lần đăng nhập sau hỏi lại tên đăng nhập.
+- Giữ code đăng nhập Google nhưng ẩn nút bằng cờ cấu hình (mặc định tắt).
+
 CÁCH LÀM VIỆC
 - Chỉ sửa file cần cho việc được giao. Không xóa, không đổi tên file khác.
 - Không thêm tính năng ngoài yêu cầu. Không thêm thư viện khi chưa hỏi.
