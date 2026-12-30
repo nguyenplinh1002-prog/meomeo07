@@ -15,7 +15,7 @@ import {
   toPublicPlayerState,
 } from './actionRules.ts';
 import type { ActionSuccessResponse, PlayerRecord } from './actionTypes.ts';
-import { applyLazyCatchUp, getVietnamDateKey } from './timeRules.ts';
+import { applyLazyCatchUp, createEmptyDailyCounts, getVietnamDateKey } from './timeRules.ts';
 
 const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
@@ -24,9 +24,12 @@ function clonePlayer(player: PlayerRecord): PlayerRecord {
   return {
     ...player,
     skills: { ...player.skills },
+    careerProgress: { ...player.careerProgress },
     dailyCounts: {
+      ...player.dailyCounts,
       activities: { ...player.dailyCounts.activities },
       skills: { ...player.dailyCounts.skills },
+      dailyQuestsClaimed: [...player.dailyCounts.dailyQuestsClaimed],
     },
     personalities: { ...player.personalities },
   };
@@ -262,6 +265,7 @@ describe('SPOTLIGHT lazy catch-up (single ap_updated_at & 00:00 Asia/Ho_Chi_Minh
       stress: 35,
       dailyDate: '2026-06-15',
       dailyCounts: {
+        ...createEmptyDailyCounts(),
         activities: { TRAIN_HOME_402: 4, LEISURE_REST: 2 },
         skills: { skill_vocal: 4 },
       },
@@ -275,7 +279,7 @@ describe('SPOTLIGHT lazy catch-up (single ap_updated_at & 00:00 Asia/Ho_Chi_Minh
     assert.equal(caughtUp.elapsedDays, 3);
     assert.equal(caughtUp.player.stress, 5); // 35 - 30 = 5
     assert.equal(caughtUp.player.dailyDate, '2026-06-18');
-    assert.deepEqual(caughtUp.player.dailyCounts, { activities: {}, skills: {} });
+    assert.deepEqual(caughtUp.player.dailyCounts, createEmptyDailyCounts());
 
     // Nếu nghỉ thêm 5 ngày nữa, Stress dừng ở 0 (không âm)
     const tDay9 = tDay4 + 5 * 24 * HOUR_MS;

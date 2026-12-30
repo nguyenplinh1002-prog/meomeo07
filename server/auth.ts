@@ -8,6 +8,11 @@ export interface PublicSupabaseConfig {
   supabasePublishableKey: string;
   configured: boolean;
   googleLoginEnabled: boolean;
+  testModeEnabled: boolean;
+}
+
+export function isTestModeEnabled(): boolean {
+  return parseBooleanFlag(process.env.TEST_MODE);
 }
 
 function isValidHttpUrl(raw: string): boolean {
@@ -34,12 +39,14 @@ export function getPublicSupabaseConfig(): PublicSupabaseConfig {
   const googleLoginEnabled = parseBooleanFlag(
     process.env.ENABLE_GOOGLE_LOGIN ?? process.env.VITE_ENABLE_GOOGLE_LOGIN,
   );
+  const testModeEnabled = isTestModeEnabled();
 
   return {
     supabaseUrl,
     supabasePublishableKey,
     configured: Boolean(isValidHttpUrl(supabaseUrl) && supabasePublishableKey),
     googleLoginEnabled,
+    testModeEnabled,
   };
 }
 

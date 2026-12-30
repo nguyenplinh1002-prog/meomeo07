@@ -7,6 +7,7 @@ export interface ClientPublicConfig {
   supabasePublishableKey: string;
   configured: boolean;
   googleLoginEnabled: boolean;
+  testModeEnabled: boolean;
 }
 
 let cachedClient: SupabaseClient | null = null;
@@ -22,7 +23,7 @@ function isValidHttpUrl(raw: string): boolean {
 }
 
 /**
- * Loads ONLY public Supabase URL, SUPABASE_PUBLISHABLE_KEY, and UI feature flags.
+ * Loads ONLY public Supabase URL, SUPABASE_PUBLISHABLE_KEY, and server-controlled UI flags.
  */
 export async function loadPublicSupabaseConfig(): Promise<ClientPublicConfig> {
   if (cachedConfigPromise) {
@@ -36,15 +37,6 @@ export async function loadPublicSupabaseConfig(): Promise<ClientPublicConfig> {
       import.meta.env.VITE_ENABLE_GOOGLE_LOGIN,
     );
 
-    if (isValidHttpUrl(envUrl) && envKey) {
-      return {
-        supabaseUrl: envUrl,
-        supabasePublishableKey: envKey,
-        configured: true,
-        googleLoginEnabled: envGoogleEnabled,
-      };
-    }
-
     try {
       const response = await fetch('/api/public-config', {
         method: 'GET',
@@ -52,25 +44,36 @@ export async function loadPublicSupabaseConfig(): Promise<ClientPublicConfig> {
       });
       if (response.ok) {
         const data = (await response.json()) as Partial<ClientPublicConfig>;
-        const supabaseUrl =
+        const serverUrl =
           typeof data.supabaseUrl === 'string' ? data.supabaseUrl.trim() : '';
-        const supabasePublishableKey =
+        const serverKey =
           typeof data.supabasePublishableKey === 'string'
             ? data.supabasePublishableKey.trim()
             : '';
+        const supabaseUrl = isValidHttpUrl(serverUrl) ? serverUrl : envUrl;
+        const supabasePublishableKey = serverKey || envKey;
         return {
           supabaseUrl,
           supabasePublishableKey,
           configured: Boolean(
-            data.configured &&
-              isValidHttpUrl(supabaseUrl) &&
-              supabasePublishableKey,
+            isValidHttpUrl(supabaseUrl) && supabasePublishableKey,
           ),
-          googleLoginEnabled: Boolean(data.googleLoginEnabled),
+          googleLoginEnabled: Boolean(data.googleLoginEnabled ?? envGoogleEnabled),
+          testModeEnabled: Boolean(data.testModeEnabled),
         };
       }
     } catch {
-      // Fall through to unconfigured state
+      // Fall through to client env fallback (with testModeEnabled strictly false)
+    }
+
+    if (isValidHttpUrl(envUrl) && envKey) {
+      return {
+        supabaseUrl: envUrl,
+        supabasePublishableKey: envKey,
+        configured: true,
+        googleLoginEnabled: envGoogleEnabled,
+        testModeEnabled: false,
+      };
     }
 
     return {
@@ -78,6 +81,7 @@ export async function loadPublicSupabaseConfig(): Promise<ClientPublicConfig> {
       supabasePublishableKey: '',
       configured: false,
       googleLoginEnabled: envGoogleEnabled,
+      testModeEnabled: false,
     };
   })();
 

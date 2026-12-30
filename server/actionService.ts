@@ -6,6 +6,7 @@ import {
   normalizeDailyCounts,
   SYNC_ACTIVITY_ID,
   toPublicPlayerState,
+  type EvaluateGameActionOptions,
 } from '../src/shared/rules/actionRules.ts';
 import type {
   ActionRequestPayload,
@@ -15,6 +16,10 @@ import type {
   PlayerRecord,
 } from '../src/shared/rules/actionTypes.ts';
 import type { BranchId } from '../src/shared/rules/configTypes.ts';
+import {
+  createEmptyCareerProgress,
+  normalizeCareerProgress,
+} from '../src/shared/rules/dailyLoopRules.ts';
 
 export interface TransactionalActionStore {
   withLockedPlayer<T>(
@@ -78,6 +83,7 @@ export async function executeActionWithStore(
   userId: string,
   rawPayload: unknown,
   nowMs: number,
+  options: EvaluateGameActionOptions = {},
 ): Promise<ActionHttpResult> {
   if (!rawPayload || typeof rawPayload !== 'object' || Array.isArray(rawPayload)) {
     return {
@@ -137,7 +143,7 @@ export async function executeActionWithStore(
       }
 
       // Steps 3–5: Lazy catch-up + validation + pure calculation
-      const evaluation = evaluateGameAction(tx.player, payload, nowMs);
+      const evaluation = evaluateGameAction(tx.player, payload, nowMs, options);
       if (!evaluation.ok) {
         throw new ActionRejectionError(evaluation.status, evaluation.reason);
       }
@@ -214,6 +220,11 @@ interface PlayerDbRow {
   career_rank: number;
   prologue_done: boolean;
   chapter_done: number;
+  pnp: number | string;
+  followers: number | string;
+  popularity: number | string;
+  portfolio_done: boolean;
+  career_progress: unknown;
   skills: Record<string, number> | string;
   adr: number | string;
   daily_date: string;
@@ -273,6 +284,11 @@ function mapDbRowToPlayerRecord(row: PlayerDbRow): PlayerRecord {
   const branch: BranchId | null =
     row.branch === 'solo' || row.branch === 'actor' ? row.branch : null;
 
+  const rawCareerProgress = parseJsonObject<unknown>(
+    row.career_progress,
+    createEmptyCareerProgress(),
+  );
+
   return {
     id: String(row.id),
     branch,
@@ -283,12 +299,61 @@ function mapDbRowToPlayerRecord(row: PlayerDbRow): PlayerRecord {
     careerRank: Number(row.career_rank),
     prologueDone: Boolean(row.prologue_done),
     chapterDone: Number(row.chapter_done),
+    pnp: Number.isFinite(Number(row.pnp)) ? Number(row.pnp) : 0,
+    followers: Number.isFinite(Number(row.followers)) ? Number(row.followers) : 0,
+    popularity: Number.isFinite(Number(row.popularity)) ? Number(row.popularity) : 0,
+    portfolioDone: Boolean(row.portfolio_done),
+    careerProgress: normalizeCareerProgress(rawCareerProgress),
     skills,
     adr: Number(row.adr),
     dailyDate: String(row.daily_date),
     dailyCounts: normalizeDailyCounts(rawDailyCounts),
     personalities,
   };
+}
+
+let ensuredDailyLoopSchemaPromise: Promise<void> | null = null;
+
+/**
+ * Checks once per server process whether the columns from
+ * supabase/migrations/0003_daily_loop_progress.sql exist on public.players.
+ * If missing, applies the exact idempotent ADD COLUMN IF NOT EXISTS statement.
+ */
+async function ensureDailyLoopColumns(sql: Sql): Promise<void> {
+  if (!ensuredDailyLoopSchemaPromise) {
+    ensuredDailyLoopSchemaPromise = (async () => {
+      const existing = await sql<Array<{ column_name: string }>>`
+        select column_name
+        from information_schema.columns
+        where table_schema = 'public'
+          and table_name = 'players'
+          and column_name in (
+            'pnp',
+            'followers',
+            'popularity',
+            'portfolio_done',
+            'career_progress'
+          )
+      `;
+      if (existing.length >= 5) {
+        return;
+      }
+
+      await sql`
+        alter table public.players
+          add column if not exists pnp integer not null default 0 check (pnp >= 0),
+          add column if not exists followers integer not null default 0 check (followers >= 0),
+          add column if not exists popularity numeric(8, 1) not null default 0.0 check (popularity >= 0),
+          add column if not exists portfolio_done boolean not null default false,
+          add column if not exists career_progress jsonb not null default '{"rqTrainCount":0,"rqJobCount":0,"rqPostPracticeCount":0,"gigsDone":0}'::jsonb
+      `;
+      await sql`alter table public.players enable row level security`;
+    })().catch((err) => {
+      ensuredDailyLoopSchemaPromise = null;
+      throw err;
+    });
+  }
+  return ensuredDailyLoopSchemaPromise;
 }
 
 /**
@@ -302,6 +367,8 @@ export function createPostgresActionStore(sql: Sql): TransactionalActionStore {
       initialRecord: PlayerRecord,
       fn: (tx: LockedPlayerTx) => Promise<T>,
     ): Promise<T> {
+      await ensureDailyLoopColumns(sql);
+
       return sql.begin(async (txSql) => {
         const tx = txSql as unknown as Sql;
         const apUpdatedAtIso = new Date(initialRecord.apUpdatedAtMs).toISOString();
@@ -318,6 +385,11 @@ export function createPostgresActionStore(sql: Sql): TransactionalActionStore {
             career_rank,
             prologue_done,
             chapter_done,
+            pnp,
+            followers,
+            popularity,
+            portfolio_done,
+            career_progress,
             skills,
             adr,
             daily_date,
@@ -334,6 +406,11 @@ export function createPostgresActionStore(sql: Sql): TransactionalActionStore {
             ${initialRecord.careerRank},
             ${initialRecord.prologueDone},
             ${initialRecord.chapterDone},
+            ${initialRecord.pnp},
+            ${initialRecord.followers},
+            ${initialRecord.popularity},
+            ${initialRecord.portfolioDone},
+            ${JSON.stringify(initialRecord.careerProgress)}::jsonb,
             ${JSON.stringify(initialRecord.skills)}::jsonb,
             ${initialRecord.adr},
             ${initialRecord.dailyDate},
@@ -354,6 +431,11 @@ export function createPostgresActionStore(sql: Sql): TransactionalActionStore {
             career_rank,
             prologue_done,
             chapter_done,
+            pnp,
+            followers,
+            popularity,
+            portfolio_done,
+            career_progress,
             skills,
             adr,
             daily_date,
@@ -403,6 +485,11 @@ export function createPostgresActionStore(sql: Sql): TransactionalActionStore {
                 career_rank = ${nextPlayer.careerRank},
                 prologue_done = ${nextPlayer.prologueDone},
                 chapter_done = ${nextPlayer.chapterDone},
+                pnp = ${nextPlayer.pnp},
+                followers = ${nextPlayer.followers},
+                popularity = ${nextPlayer.popularity},
+                portfolio_done = ${nextPlayer.portfolioDone},
+                career_progress = ${JSON.stringify(nextPlayer.careerProgress)}::jsonb,
                 skills = ${JSON.stringify(nextPlayer.skills)}::jsonb,
                 adr = ${nextPlayer.adr},
                 daily_date = ${nextPlayer.dailyDate},

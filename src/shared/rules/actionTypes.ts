@@ -3,6 +3,35 @@ import type { BranchId, ExecutionRank } from './configTypes';
 export interface DailyCounts {
   activities: Record<string, number>;
   skills: Record<string, number>;
+  /** PNP earned today from repeatable jobs/gigs (capped at repeatPnpPerDay = 25). */
+  repeatPnpEarned: number;
+  /** Randomly rolled oneOf daily quest ID for the current Vietnam day, persisted in DB. */
+  dailyQuestChoiceId: string | null;
+  /** Quest IDs already claimed on the current Vietnam day (each claimable once/day). */
+  dailyQuestsClaimed: string[];
+  /** Total AP reward claimed from daily quests today (capped at maxApPerDay = 6). */
+  dailyQuestApClaimed: number;
+  /** Training sessions completed today (for DQ_TRAIN_2). */
+  dailyTrainingCount: number;
+  /** Training sessions with Rank >= A today (for DQ_RANK_A). */
+  dailyRankAHits: number;
+  /** Jobs or gigs completed today (for DQ_ECON_1). */
+  dailyEconCount: number;
+  /** Eligible leisure quest activities completed today (Gym / Lighthouse for DQ_LEISURE_1). */
+  dailyLeisureQuestCount: number;
+  /** Eligible social quest activities completed today (Status Post for DQ_SOCIAL_1). */
+  dailySocialQuestCount: number;
+}
+
+export interface CareerProgress {
+  /** Total professional training sessions (TRAIN_*) for RQ_TRAIN_10. */
+  rqTrainCount: number;
+  /** Total basic part-time shifts (strictly JOB_SAO_MAI / JOB_NOODLE, NOT gigs) for RQ_JOB_3. */
+  rqJobCount: number;
+  /** Total "Vừa tập khuya / Hậu trường" (POST_PRACTICE) posts for RQ_POST_3. */
+  rqPostPracticeCount: number;
+  /** Total completed gigs (kind === "gig") for Rank 3 milestone. */
+  gigsDone: number;
 }
 
 export type HiddenPersonalityKey =
@@ -35,6 +64,12 @@ export interface PlayerRecord {
   careerRank: number;
   prologueDone: boolean;
   chapterDone: number;
+  pnp: number;
+  followers: number;
+  /** Decimal Popularity (e.g. +0.2 to +0.8 per status post, stored as Postgres numeric). */
+  popularity: number;
+  portfolioDone: boolean;
+  careerProgress: CareerProgress;
   skills: Record<string, number>;
   adr: number;
   dailyDate: string;
@@ -57,6 +92,11 @@ export interface PlayerPublicState {
   careerRank: number;
   prologueDone: boolean;
   chapterDone: number;
+  pnp: number;
+  followers: number;
+  popularity: number;
+  portfolioDone: boolean;
+  careerProgress: CareerProgress;
   skills: Record<string, number>;
   adr: number;
   dailyDate: string;
@@ -81,11 +121,16 @@ export interface ActionOutcomeDetail {
   apDelta: number;
   cashDelta: number;
   stressDelta: number;
+  pnpDelta?: number;
+  followersDelta?: number;
+  popularityDelta?: number;
   skillId?: string;
   skillGain?: number;
   rank?: ExecutionRank;
   repeatFactorR?: number;
   sessionInDay?: number;
+  promotedToRank?: number;
+  questId?: string;
   replayed?: boolean;
 }
 

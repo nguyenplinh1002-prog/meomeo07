@@ -50,6 +50,7 @@ export default function App() {
   const [authSubmitting, setAuthSubmitting] = useState(false);
   const [supabaseConfigured, setSupabaseConfigured] = useState(false);
   const [googleLoginEnabled, setGoogleLoginEnabled] = useState(false);
+  const [testModeEnabled, setTestModeEnabled] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
   const [username, setUsername] = useState<string | null>(null);
   const [needsUsername, setNeedsUsername] = useState(false);
@@ -121,6 +122,7 @@ export default function App() {
       if (!active) return;
       setSupabaseConfigured(cfg.configured);
       setGoogleLoginEnabled(cfg.googleLoginEnabled);
+      setTestModeEnabled(cfg.testModeEnabled);
 
       if (!cfg.configured) {
         setAuthLoading(false);
@@ -368,7 +370,11 @@ export default function App() {
       }
 
       inFlightSignaturesRef.current.add(sig);
-      setBusyActionKey(payload.activityId);
+      setBusyActionKey(
+        payload.choiceId
+          ? `${payload.activityId}:${payload.choiceId}`
+          : payload.activityId,
+      );
 
       try {
         const response = await postGameAction(accessToken, {
@@ -478,17 +484,36 @@ export default function App() {
             username={username}
             userEmail={session.user?.email ?? null}
             syncing={syncing}
+            busyActionKey={busyActionKey}
+            feedback={feedback}
             onSync={() => {
               if (session.access_token) {
                 void syncPlayerState(session.access_token);
               }
             }}
             onSignOut={handleSignOut}
+            onDispatchAction={handleDispatchAction}
           />
         ) : null}
 
-        {activeTab === 'career' ? <CareerScreen /> : null}
-        {activeTab === 'social' ? <SocialScreen /> : null}
+        {activeTab === 'career' ? (
+          <CareerScreen
+            player={player}
+            busyActionKey={busyActionKey}
+            feedback={feedback}
+            testModeEnabled={testModeEnabled}
+            onDispatchAction={handleDispatchAction}
+          />
+        ) : null}
+
+        {activeTab === 'social' ? (
+          <SocialScreen
+            player={player}
+            busyActionKey={busyActionKey}
+            feedback={feedback}
+            onDispatchAction={handleDispatchAction}
+          />
+        ) : null}
 
         {activeTab === 'story' ? (
           <StoryScreen

@@ -6,6 +6,7 @@ import {
 } from './actionService.ts';
 import {
   getPublicSupabaseConfig,
+  isTestModeEnabled,
   verifyAccessTokenFromHeader,
 } from './auth.ts';
 import { createAuthRateLimiter } from './authRateLimit.ts';
@@ -236,11 +237,24 @@ export function createApp(): Express {
         auth.userId,
         req.body,
         nowMs,
+        { testModeEnabled: isTestModeEnabled() },
       );
 
       res.status(result.status).json(result.body);
     } catch (error) {
+      const pgCode =
+        error && typeof error === 'object' && 'code' in error
+          ? String((error as { code?: unknown }).code ?? '')
+          : '';
       console.error('[SPOTLIGHT] POST /api/action error:', error);
+      if (pgCode === '42703' || pgCode === '42501') {
+        res.status(503).json({
+          ok: false,
+          reason:
+            'Cơ sở dữ liệu chưa cập nhật bảng mới. Vui lòng chạy file supabase/migrations/0003_daily_loop_progress.sql trong Supabase SQL Editor rồi thử lại.',
+        });
+        return;
+      }
       res.status(500).json({
         ok: false,
         reason: 'Có lỗi máy chủ khi xử lý hành động. Chưa có chỉ số nào bị trừ.',

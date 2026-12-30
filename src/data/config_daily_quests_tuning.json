@@ -1,0 +1,14 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Tỷ lệ quay tạm cho nhiệm vụ ngày luân phiên",
+    "note": "Tách riêng để không sửa tay config_daily_quests.json (xuất từ Bảng chỉ số). Toàn bộ phần thưởng, trần 6 AP/ngày và danh sách nhiệm vụ vẫn đọc từ config_daily_quests.json. Tỷ lệ quay 50/50 giữa DQ_TRAIN_2 và DQ_RANK_A gắn status=\"tam\" chờ chốt."
+  },
+  "status": "tam",
+  "oneOfSelection": {
+    "status": "tam",
+    "weights": {
+      "DQ_TRAIN_2": 0.5,
+      "DQ_RANK_A": 0.5
+    }
+  }
+}

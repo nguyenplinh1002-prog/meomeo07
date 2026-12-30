@@ -49,6 +49,15 @@ export function createEmptyDailyCounts(): DailyCounts {
   return {
     activities: {},
     skills: {},
+    repeatPnpEarned: 0,
+    dailyQuestChoiceId: null,
+    dailyQuestsClaimed: [],
+    dailyQuestApClaimed: 0,
+    dailyTrainingCount: 0,
+    dailyRankAHits: 0,
+    dailyEconCount: 0,
+    dailyLeisureQuestCount: 0,
+    dailySocialQuestCount: 0,
   };
 }
 
