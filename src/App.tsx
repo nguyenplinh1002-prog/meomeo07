@@ -25,6 +25,7 @@ import {
 import { SYNC_ACTIVITY_ID } from './shared/rules/actionRules';
 import type {
   ActionRequestPayload,
+  ActionResponse,
   PlayerPublicState,
 } from './shared/rules/actionTypes';
 import { DEFAULT_TAB } from './shared/rules/navigationRules';
@@ -60,6 +61,7 @@ export default function App() {
   const [syncing, setSyncing] = useState(false);
   const [busyActionKey, setBusyActionKey] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const [core1aActive, setCore1aActive] = useState(false);
 
   // Keeps the same idempotencyKey while an action is in-flight OR waiting to retry after a network drop.
   const pendingKeysRef = useRef<Map<string, string>>(new Map());
@@ -157,6 +159,7 @@ export default function App() {
             setUsername(null);
             setNeedsUsername(false);
             setFeedback(null);
+            setCore1aActive(false);
             pendingKeysRef.current.clear();
             inFlightSignaturesRef.current.clear();
           }
@@ -329,6 +332,7 @@ export default function App() {
     setAuthError(null);
     setAuthInfo(null);
     setFeedback(null);
+    setCore1aActive(false);
     pendingKeysRef.current.clear();
     inFlightSignaturesRef.current.clear();
   }, []);
@@ -339,14 +343,14 @@ export default function App() {
   }, []);
 
   const handleDispatchAction = useCallback(
-    async (payload: Omit<ActionRequestPayload, 'idempotencyKey'>) => {
+    async (
+      payload: Omit<ActionRequestPayload, 'idempotencyKey'>,
+    ): Promise<ActionResponse | null> => {
       const accessToken = session?.access_token;
       if (!accessToken) {
-        setFeedback({
-          ok: false,
-          text: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
-        });
-        return;
+        const reason = 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';
+        setFeedback({ ok: false, text: reason });
+        return { ok: false, reason };
       }
 
       const sig = getActionSignature(payload);
@@ -360,7 +364,7 @@ export default function App() {
       // If the exact same click is already in-flight, send nothing extra (and even if sent,
       // the server replays the same idempotencyKey inside SELECT ... FOR UPDATE).
       if (inFlightSignaturesRef.current.has(sig)) {
-        return;
+        return null;
       }
 
       inFlightSignaturesRef.current.add(sig);
@@ -387,15 +391,18 @@ export default function App() {
             text: response.reason,
           });
         }
+        return response;
       } catch (error) {
         // Network drop -> KEEP idempotencyKey in pendingKeysRef so retry reuses the exact old key!
+        const reason =
+          error instanceof NetworkActionError
+            ? error.message
+            : 'Mất kết nối mạng. Bấm lại để gửi lại cùng mã lượt cũ.';
         setFeedback({
           ok: false,
-          text:
-            error instanceof NetworkActionError
-              ? error.message
-              : 'Mất kết nối mạng. Bấm lại để gửi lại cùng mã lượt cũ.',
+          text: reason,
         });
+        return { ok: false, reason };
       } finally {
         inFlightSignaturesRef.current.delete(sig);
         setBusyActionKey(null);
@@ -448,9 +455,24 @@ export default function App() {
       );
     }
 
-    switch (activeTab) {
-      case 'home':
-        return (
+    const showActivities = activeTab === 'activities' || core1aActive;
+
+    return (
+      <>
+        {showActivities ? (
+          <div className={activeTab === 'activities' ? 'h-full' : 'hidden'}>
+            <ActivitiesScreen
+              player={player}
+              busyActionKey={busyActionKey}
+              feedback={feedback}
+              isActiveTab={activeTab === 'activities'}
+              onMiniGameOpenChange={setCore1aActive}
+              onDispatchAction={handleDispatchAction}
+            />
+          </div>
+        ) : null}
+
+        {activeTab === 'home' ? (
           <HomeScreen
             player={player}
             username={username}
@@ -463,30 +485,21 @@ export default function App() {
             }}
             onSignOut={handleSignOut}
           />
-        );
-      case 'activities':
-        return (
-          <ActivitiesScreen
-            player={player}
-            busyActionKey={busyActionKey}
-            feedback={feedback}
-            onDispatchAction={handleDispatchAction}
-          />
-        );
-      case 'career':
-        return <CareerScreen />;
-      case 'social':
-        return <SocialScreen />;
-      case 'story':
-        return (
+        ) : null}
+
+        {activeTab === 'career' ? <CareerScreen /> : null}
+        {activeTab === 'social' ? <SocialScreen /> : null}
+
+        {activeTab === 'story' ? (
           <StoryScreen
             player={player}
             busyActionKey={busyActionKey}
             feedback={feedback}
             onDispatchAction={handleDispatchAction}
           />
-        );
-    }
+        ) : null}
+      </>
+    );
   };
 
   return (

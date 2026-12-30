@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ScreenScaffold } from '../components/ScreenScaffold';
+import { VocalHoldMiniGame } from '../components/VocalHoldMiniGame';
 import {
   getVisibleLeisureActivities,
   getVisibleTrainingVenues,
@@ -11,16 +12,21 @@ import {
 } from '../shared/rules/actionRules';
 import type {
   ActionRequestPayload,
+  ActionResponse,
   PlayerPublicState,
   PlayerRecord,
 } from '../shared/rules/actionTypes';
-import type { BranchId } from '../shared/rules/configTypes';
+import type { BranchId, TrainingVenueEntry } from '../shared/rules/configTypes';
 
 interface ActivitiesScreenProps {
   player: PlayerPublicState | null;
   busyActionKey: string | null;
   feedback: { ok: boolean; text: string } | null;
-  onDispatchAction: (payload: Omit<ActionRequestPayload, 'idempotencyKey'>) => void;
+  isActiveTab: boolean;
+  onMiniGameOpenChange: (open: boolean) => void;
+  onDispatchAction: (
+    payload: Omit<ActionRequestPayload, 'idempotencyKey'>,
+  ) => Promise<ActionResponse | null>;
 }
 
 // TODO: Thay scorePercent = 50 (tạm Hạng B) bằng điểm thực từ mini-game 5 Lõi.
@@ -57,6 +63,8 @@ export function ActivitiesScreen({
   player,
   busyActionKey,
   feedback,
+  isActiveTab,
+  onMiniGameOpenChange,
   onDispatchAction,
 }: ActivitiesScreenProps) {
   const effectiveBranch: BranchId = player?.branch ?? 'solo';
@@ -64,12 +72,21 @@ export function ActivitiesScreen({
   const [selectedSkillId, setSelectedSkillId] = useState<string>(
     availableSkills[0]?.id ?? 'skill_vocal',
   );
+  const [activeVocalVenue, setActiveVocalVenue] =
+    useState<TrainingVenueEntry | null>(null);
 
   useEffect(() => {
     if (!availableSkills.some((s) => s.id === selectedSkillId) && availableSkills.length > 0) {
       setSelectedSkillId(availableSkills[0].id);
     }
   }, [availableSkills, selectedSkillId]);
+
+  useEffect(() => {
+    onMiniGameOpenChange(activeVocalVenue !== null);
+    return () => {
+      onMiniGameOpenChange(false);
+    };
+  }, [activeVocalVenue, onMiniGameOpenChange]);
 
   const trainingVenues = getVisibleTrainingVenues();
   const restActivity = getVisibleLeisureActivities().find(
@@ -78,6 +95,26 @@ export function ActivitiesScreen({
 
   const evalPlayer = player ? toEvalPlayerRecord(player) : null;
   const skillSessionsToday = player?.dailyCounts.skills[selectedSkillId] ?? 0;
+  const vocalSkillName =
+    availableSkills.find((s) => s.id === 'skill_vocal')?.name ?? 'Thanh nhạc';
+
+  if (activeVocalVenue && player) {
+    return (
+      <VocalHoldMiniGame
+        venue={activeVocalVenue}
+        skillName={vocalSkillName}
+        isActiveTab={isActiveTab}
+        onSubmitScore={(scorePercent) =>
+          onDispatchAction({
+            activityId: activeVocalVenue.id,
+            skillId: 'skill_vocal',
+            scorePercent,
+          })
+        }
+        onClose={() => setActiveVocalVenue(null)}
+      />
+    );
+  }
 
   return (
     <ScreenScaffold tabId="activities" title="Hoạt động">
@@ -186,16 +223,24 @@ export function ActivitiesScreen({
                     <button
                       type="button"
                       disabled={Boolean(lockReason)}
-                      onClick={() =>
-                        onDispatchAction({
+                      onClick={() => {
+                        if (selectedSkillId === 'skill_vocal') {
+                          setActiveVocalVenue(venue);
+                          return;
+                        }
+                        void onDispatchAction({
                           activityId: venue.id,
                           skillId: selectedSkillId,
                           scorePercent: TEMPORARY_TRAINING_SCORE_PERCENT,
-                        })
-                      }
+                        });
+                      }}
                       className="w-full min-h-[44px] rounded-xl bg-sea-deep px-3.5 py-2 text-[13px] font-semibold text-pearl transition-opacity duration-150 hover:opacity-95 disabled:bg-beige disabled:text-ink-muted disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-sea-deep"
                     >
-                      {isBusy ? 'Đang gửi...' : `Luyện tập (−${venue.ap} AP)`}
+                      {isBusy
+                        ? 'Đang gửi...'
+                        : selectedSkillId === 'skill_vocal'
+                          ? `Giữ hơi · Thanh nhạc (−${venue.ap} AP)`
+                          : `Luyện tập (−${venue.ap} AP)`}
                     </button>
                   </div>
                 );

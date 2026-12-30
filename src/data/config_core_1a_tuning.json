@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "source": "SPOTLIGHT – Thông số chuyển động tạm cho Lõi 1A (Giữ hơi)",
+    "note": "Tách riêng để không sửa tay config_interactive_cores.json (xuất từ Bảng chỉ số). Thời lượng (15 giây) và độ rộng vùng sáng (28%) vẫn đọc từ config_interactive_cores.json; ngưỡng hạng C/B/A/S vẫn đọc từ config_balance_factors.json. Mọi thông số tốc độ dưới đây đều gắn status=\"tam\" chờ chốt."
+  },
+  "coreId": "CORE_1A",
+  "status": "tam",
+  "motion": {
+    "status": "tam",
+    "cursorInitialPosition": 0.5,
+    "cursorRiseAccel": 2.6,
+    "cursorFallAccel": 2.4,
+    "cursorMaxRiseSpeed": 0.78,
+    "cursorMaxFallSpeed": 0.72,
+    "cursorDamping": 2.2,
+    "waveCenterBase": 0.52,
+    "waveAmplitude": 0.26,
+    "wavePrimaryHz": 0.18,
+    "wavePrimaryWeight": 0.68,
+    "waveSecondaryHz": 0.35,
+    "waveSecondaryWeight": 0.32,
+    "wavePreviewSeconds": 2.4,
+    "physicsSubstepSeconds": 0.005,
+    "maxFrameDeltaSeconds": 0.1
+  }
+}
