@@ -1,0 +1,6 @@
+{
+  "name": "SPOTLIGHT",
+  "description": "Khung web app dọc 9:16 cho game SPOTLIGHT với HUD và điều hướng 5 tab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
